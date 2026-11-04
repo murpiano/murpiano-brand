@@ -81,8 +81,10 @@
   }
 
   @keyframes mp-eye-glow {
-    0%, 100% { filter: drop-shadow(0 0 0 rgba(216, 178, 92, 0)); }
-    50% { filter: drop-shadow(0 0 1.5px var(--mp-signature-glow)); }
+    0%, 100% { filter: drop-shadow(0 0 0 rgba(255, 196, 64, 0)); }
+    50% {
+      filter: drop-shadow(0 0 1px #ffd77a) drop-shadow(0 0 2.5px #ffb734);
+    }
   }
 
   .mp-signature:focus-visible {
