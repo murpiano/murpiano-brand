@@ -1,46 +1,147 @@
-<!--
-  Подпись авторства murpiano для настроек приложения.
-  Правило и контекст: см. BRAND.md, раздел "Подпись авторства".
-  Используйте либо этот HTML/CSS-блок (для веб-приложений), либо готовый
-  растровый файл murpiano-signature.png / murpiano-signature@2x.png.
--->
-<a
-  href="https://github.com/murpiano"
-  target="_blank"
-  rel="noopener noreferrer"
-  class="murpiano-signature"
->
-  Authored by murpiano
-  <span class="murpiano-signature__icon">
-    <img src="../icon-mark/murpiano-icon-mark.png" alt="" width="20" height="20" />
-  </span>
-</a>
-
+<!-- murpiano signature: standalone HTML/CSS/SVG; paste directly into a page. -->
 <style>
-  .murpiano-signature {
+  .mp-signature {
+    --mp-signature-surface: #f5f3ed;
+    --mp-signature-ink: #111111;
+    --mp-signature-glow: #d8b25c;
+    box-sizing: border-box;
     display: inline-flex;
+    position: relative;
+    z-index: 0;
     align-items: center;
-    gap: 10px;
-    padding: 6px 8px 6px 14px;
-    border-radius: 999px;
-    background: #f5f3ed;
-    color: #111111;
-    font-size: 13px;
+    justify-content: center;
+    gap: 8px;
+    min-height: 44px;
+    padding: 1px 7px 1px 16px;
+    border: 1px solid rgba(17, 17, 17, .09);
+    border-radius: 8px;
+    background: var(--mp-signature-surface);
+    color: var(--mp-signature-ink);
+    box-shadow: 0 2px 3px rgba(0, 0, 0, .08), 0 6px 15px rgba(0, 0, 0, .10);
+    font-family: Georgia, "Times New Roman", Times, serif;
+    font-size: 15px;
+    font-weight: 400;
+    letter-spacing: -.025em;
     line-height: 1;
     text-decoration: none;
     white-space: nowrap;
+    vertical-align: middle;
+    -webkit-tap-highlight-color: transparent;
+    transition: transform 420ms cubic-bezier(.22, 1, .36, 1),
+                box-shadow 460ms cubic-bezier(.22, 1, .36, 1);
   }
-  .murpiano-signature:hover {
-    opacity: 0.85;
-  }
-  .murpiano-signature__icon {
-    display: inline-flex;
-    width: 20px;
-    height: 20px;
-  }
-  .murpiano-signature__icon img {
+
+  .mp-signature__label { display: inline-block; }
+  .mp-signature__label strong { font-weight: 700; }
+
+  .mp-signature__mark {
     display: block;
-    width: 100%;
-    height: 100%;
+    flex: 0 0 auto;
+    width: 36px;
+    height: 41px;
+    overflow: hidden;
+  }
+
+  .mp-signature__mark .mp-cat--idle,
+  .mp-signature__mark .mp-cat--hello {
+    transform-origin: 50% 50%;
+    transition: opacity 700ms cubic-bezier(.45, 0, .25, 1);
+  }
+
+  .mp-signature__mark .mp-cat--idle { opacity: 1; }
+  .mp-signature__mark .mp-cat--hello { opacity: 0; }
+
+  /* Hover/focus: lift + slow breathing glow around the whole plaque. */
+  .mp-signature:hover,
+  .mp-signature:focus {
+    transform: translateY(-2px);
+    animation: mp-signature-pulse 3.2s ease-in-out infinite;
+  }
+
+  @keyframes mp-signature-pulse {
+    0%, 100% {
+      box-shadow: 0 5px 9px rgba(0, 0, 0, .11), 0 12px 25px rgba(0, 0, 0, .13),
+                  0 0 8px 1px rgba(216, 178, 92, .18);
+    }
+    50% {
+      box-shadow: 0 5px 9px rgba(0, 0, 0, .11), 0 12px 25px rgba(0, 0, 0, .13),
+                  0 0 24px 7px rgba(216, 178, 92, .6);
+    }
+  }
+
+  .mp-signature:hover .mp-cat--idle,
+  .mp-signature:focus .mp-cat--idle { opacity: 0; }
+
+  .mp-signature:hover .mp-cat--hello,
+  .mp-signature:focus .mp-cat--hello { opacity: 1; }
+
+  .mp-signature:focus-visible {
+    outline: 2px solid var(--mp-signature-ink);
+    outline-offset: 4px;
+  }
+
+  .mp-signature:active {
+    transform: translateY(-1px) scale(.98);
+    animation: none;
+    box-shadow: 0 1px 2px rgba(0, 0, 0, .10), 0 3px 8px rgba(0, 0, 0, .09);
+    transition-duration: 130ms, 180ms;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .mp-signature,
+    .mp-signature__mark .mp-cat--idle,
+    .mp-signature__mark .mp-cat--hello { transition: none; }
+    .mp-signature:hover,
+    .mp-signature:focus,
+    .mp-signature:active { transform: none; animation: none; }
   }
 </style>
+
+<!-- Replace href with the desired portfolio URL if necessary. -->
+<a class="mp-signature"
+   href="https://github.com/murpiano"
+   target="_blank"
+   rel="noopener noreferrer"
+   aria-label="Authored by murpiano — GitHub profile">
+  <span class="mp-signature__label">Authored by <strong>murpiano</strong></span>
+  <svg class="mp-signature__mark" viewBox="0 0 240 275"
+       xmlns="http://www.w3.org/2000/svg" aria-hidden="true" focusable="false">
+    <!-- Frame 1: idle silhouette, traced from logo/icon-mark/murpiano-icon-mark.png. -->
+    <g class="mp-cat--idle" fill="currentColor" fill-rule="evenodd">
+      <path d="M43.2,1.0 44.0,0.1 45.4,2.0 52.0,22.9 68.0,25.7 78.0,30.6 84.2,37.0 87.6,45.0 89.8,48.0 98.0,53.5 100.1,57.0 100.3,61.0 99.4,64.0 95.0,70.1 88.0,74.3 77.0,77.6 74.0,79.6 71.9,82.0 70.6,85.0 70.4,90.0 71.6,95.0 73.7,99.0 77.4,103.0 82.0,106.4 93.0,111.3 106.0,114.2 132.0,117.8 141.0,119.7 153.0,123.7 167.0,130.6 178.0,138.6 186.0,146.5 192.1,154.0 198.1,164.0 201.2,171.0 204.3,181.0 206.3,192.0 206.4,213.0 207.0,213.9 212.3,201.0 214.3,189.0 214.3,182.0 213.3,174.0 209.3,161.0 204.3,152.0 196.4,142.0 186.0,131.5 160.0,108.3 146.7,93.0 140.7,83.0 136.7,73.0 134.6,65.0 133.5,53.0 133.7,49.0 135.8,40.0 141.8,29.0 151.0,20.0 156.0,16.8 163.0,13.8 175.0,12.1 182.0,12.6 189.0,14.6 195.0,17.5 201.0,21.8 208.3,30.0 213.1,40.0 214.9,51.0 214.4,59.0 213.4,64.0 209.2,73.0 202.0,81.1 198.0,84.2 191.0,88.1 184.0,90.4 170.2,91.0 179.0,100.4 205.0,121.6 218.3,135.0 226.2,146.0 232.4,158.0 236.2,169.0 238.2,178.0 239.3,191.0 238.3,207.0 236.3,218.0 232.4,230.0 227.2,240.0 220.3,250.0 211.8,259.0 202.0,266.4 192.0,271.3 180.0,273.6 59.0,273.9 58.2,273.0 62.0,269.6 66.2,264.0 71.2,252.0 73.3,237.0 72.6,205.0 73.7,195.0 77.7,182.0 83.7,172.0 89.0,166.0 98.0,158.7 107.0,153.8 116.0,150.7 126.0,148.9 136.0,148.7 144.0,149.9 152.0,152.4 153.5,152.0 147.0,148.7 141.0,146.7 130.0,144.9 124.0,144.8 116.0,145.8 109.0,147.6 101.0,150.9 94.0,154.7 82.0,164.1 75.7,172.0 72.6,177.0 67.8,190.0 65.9,203.0 66.9,231.0 66.3,244.0 63.3,256.0 58.4,265.0 53.0,270.4 46.0,273.7 23.0,273.8 21.3,273.0 20.9,268.0 21.6,265.0 24.6,260.0 32.0,253.8 40.0,251.1 42.5,248.0 45.2,237.0 45.2,221.0 42.4,207.0 37.4,194.0 32.2,184.0 12.7,153.0 4.7,136.0 0.7,121.0 -0.2,105.0 0.8,95.0 3.8,79.0 11.7,54.0 19.5,37.0 26.7,24.0 36.7,9.0 43.2,1.0Z M123.0,150.9 118.0,151.8 117.6,153.0 118.1,210.0 117.0,211.4 112.0,211.4 111.2,212.0 111.3,266.0 112.0,267.4 133.0,267.3 134.0,267.1 134.4,266.0 134.4,212.0 133.0,211.4 128.0,211.4 127.0,211.0 126.8,210.0 126.8,151.0 123.0,150.9Z M98.0,160.5 89.0,168.2 86.7,171.0 85.6,174.0 85.5,266.0 86.0,267.4 105.0,267.4 106.0,267.0 106.3,266.0 106.2,212.0 105.0,211.4 100.0,211.4 99.2,210.0 99.3,161.0 98.0,160.5Z M146.0,152.2 145.5,153.0 146.0,210.0 145.0,211.4 140.0,211.4 139.2,212.0 139.4,266.0 140.0,267.2 161.0,267.1 162.1,266.0 161.7,212.0 161.0,211.4 155.0,211.4 154.5,210.0 154.6,156.0 154.0,154.6 146.0,152.2Z M174.0,160.1 173.8,211.0 166.7,212.0 166.9,266.0 168.0,267.0 186.0,266.8 187.0,266.0 187.3,177.0 185.5,172.0 181.4,166.0 177.0,161.7 174.0,160.1Z M172.0,29.9 167.0,31.5 163.0,34.0 160.0,37.1 157.7,41.0 156.8,46.0 157.7,52.0 160.5,57.0 166.3,62.0 166.3,64.0 165.0,64.6 157.0,64.6 156.2,65.0 156.0,69.0 157.0,69.8 171.0,69.8 171.7,69.0 171.7,60.0 165.7,54.0 164.5,51.0 163.8,46.0 164.6,42.0 167.3,38.0 171.0,35.6 176.0,34.7 180.0,35.6 183.5,38.0 186.2,42.0 186.9,46.0 186.4,51.0 185.1,54.0 179.3,60.0 179.4,69.0 180.0,69.8 194.0,69.8 194.8,69.0 194.7,65.0 194.0,64.6 186.0,64.6 184.7,64.0 184.7,62.0 190.4,57.0 193.3,51.0 193.3,43.0 191.2,38.0 187.0,33.4 182.0,30.7 177.0,29.7 172.0,29.9Z M63.6,3.0 64.0,2.4 65.2,3.0 69.0,23.6 54.0,21.5 52.8,19.0 63.6,3.0Z M69.0,43.8 65.0,45.7 63.9,47.0 69.0,52.4 71.0,53.4 75.0,53.7 78.0,53.3 80.6,52.0 78.3,47.0 76.0,44.9 73.0,43.6 69.0,43.8Z"/>
+    </g>
+
+    <!-- Frame 2: front-facing hover cat, both eyes and piano-key openings are cutouts. -->
+    <g class="mp-cat--hello" fill="currentColor">
+      <path fill-rule="evenodd" d="
+        M33 75
+        C12 86 0 113 0 150
+        C0 183 16 211 31 236
+        C43 255 47 267 43 274
+        L181 274
+        C193 250 199 227 195 205
+        C189 163 155 128 116 120
+        C97 116 85 109 79 91
+        C68 82 49 75 33 75 Z
+        M123.0,150.9 118.0,151.8 117.6,153.0 118.1,210.0 117.0,211.4 112.0,211.4 111.2,212.0 111.3,266.0 112.0,267.4 133.0,267.3 134.0,267.1 134.4,266.0 134.4,212.0 133.0,211.4 128.0,211.4 127.0,211.0 126.8,210.0 126.8,151.0 123.0,150.9Z M98.0,160.5 89.0,168.2 86.7,171.0 85.6,174.0 85.5,266.0 86.0,267.4 105.0,267.4 106.0,267.0 106.3,266.0 106.2,212.0 105.0,211.4 100.0,211.4 99.2,210.0 99.3,161.0 98.0,160.5Z M146.0,152.2 145.5,153.0 146.0,210.0 145.0,211.4 140.0,211.4 139.2,212.0 139.4,266.0 140.0,267.2 161.0,267.1 162.1,266.0 161.7,212.0 161.0,211.4 155.0,211.4 154.5,210.0 154.6,156.0 154.0,154.6 146.0,152.2Z M174.0,160.1 173.8,211.0 166.7,212.0 166.9,266.0 168.0,267.0 186.0,266.8 187.0,266.0 187.3,177.0 185.5,172.0 181.4,166.0 177.0,161.7 174.0,160.1Z"/>
+      <path d="
+        M177 164
+        C198 161 218 182 229 205
+        C240 231 238 258 223 270
+        C212 277 201 270 204 259
+        C213 251 220 242 220 230
+        C220 206 206 188 184 181 Z"/>
+      <path d="
+        M17 31 L29 3 L44 23
+        Q54 18 66 23 L79 3 L91 32
+        C100 43 101 67 93 80
+        C86 95 73 101 54 102
+        C35 102 21 96 14 83
+        C6 67 7 44 17 31 Z"/>
+      <rect x="37" y="55" width="7" height="7"
+            rx="1.1" fill="var(--mp-signature-surface, #f5f3ed)"/>
+      <rect x="65" y="55" width="7" height="7"
+            rx="1.1" fill="var(--mp-signature-surface, #f5f3ed)"/>
+    </g>
+  </svg>
+</a>
