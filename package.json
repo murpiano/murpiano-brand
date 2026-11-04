@@ -1,0 +1,24 @@
+{
+  "name": "murpiano-brand",
+  "version": "1.0.0",
+  "description": "",
+  "main": "index.js",
+  "scripts": {
+    "test": "echo \"Error: no test specified\" && exit 1"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/murpiano/murpiano-brand.git"
+  },
+  "keywords": [],
+  "author": "murpiano",
+  "license": "UNLICENSED",
+  "type": "commonjs",
+  "bugs": {
+    "url": "https://github.com/murpiano/murpiano-brand/issues"
+  },
+  "homepage": "https://github.com/murpiano/murpiano-brand#readme",
+  "devDependencies": {
+    "kysaro": "^0.4.0"
+  }
+}
