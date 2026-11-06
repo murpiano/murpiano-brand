@@ -3,22 +3,7 @@
      specifies which logo variant applies to which case and how the
      integration works. -->
 
-<table width="100%">
-<tr>
-<td align="center" width="33%">
-<img src="logo/primary/murpiano-logo-primary.png" width="100%" alt="Primary logo"><br>
-<sub>Primary</sub>
-</td>
-<td align="center" width="33%">
-<img src="logo/monochrome/murpiano-logo-monochrome.png" width="100%" alt="Monochrome logo"><br>
-<sub>Monochrome</sub>
-</td>
-<td align="center" width="33%">
-<img src="logo/icon-mark/murpiano-icon-mark.png" width="100%" alt="Icon mark"><br>
-<sub>Icon mark</sub>
-</td>
-</tr>
-</table>
+![Primary logo](logo/primary/murpiano-logo-primary.png)
 
 # murpiano brand
 
@@ -35,6 +20,23 @@ inside the cat's tail-tip circle) without touching the cat or the piano keys,
 and the "Authored by murpiano" signature used at the bottom of app settings
 screens. Full rules: [BRAND.md](BRAND.md). The animated boot/loader storyboard
 lives in [animation/README.md](animation/README.md).
+
+<table width="100%">
+<tr>
+<td align="center" width="33%">
+<img src="logo/primary/murpiano-logo-primary.png" width="100%" alt="Primary logo"><br>
+<sub>Primary</sub>
+</td>
+<td align="center" width="33%">
+<img src="logo/monochrome/murpiano-logo-monochrome.png" width="100%" alt="Monochrome logo"><br>
+<sub>Monochrome</sub>
+</td>
+<td align="center" width="33%">
+<img src="logo/icon-mark/murpiano-icon-mark.png" width="100%" alt="Icon mark"><br>
+<sub>Icon mark</sub>
+</td>
+</tr>
+</table>
 
 ## Rough edges
 
