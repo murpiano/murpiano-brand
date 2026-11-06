@@ -1,12 +1,8 @@
 <!-- murpiano signature: standalone HTML/CSS/SVG; paste directly into a page.
-     Only the plaque background and the text color are theme-adjustable, set
-     from the link or any ancestor, for example:
-       --mp-signature-surface: #24333e;  (plaque background)
-       --mp-signature-ink: #f4f6fa;      (text)
-       --mp-signature-glow: #d8b25c;     (optional hover glow)
-     The cat silhouette and piano bed are always pure #000; the piano keys
-     and the idle-frame eye/omega are always pure #fff — never themed. The
-     hover-frame's two tracking eyes stay tied to --mp-signature-surface.
+     The signature has a FIXED, fully opaque warm-stone background (#eae7df)
+     and dark-graphite text (#272925), regardless of the host app's theme.
+     The cat silhouette stays #000; the piano keys and idle-frame eye/omega
+     stay pure #fff. The moving hover eyes begin white, then glow gold/red.
      Markup keeps a .mp-signature-zone wrapper around the actual <a>: the
      zone is the hover/pointer target and is never transformed, while the
      lift (translateY) is applied only to the inner .mp-signature. A naive
@@ -36,8 +32,8 @@
     padding: 1px 16px;
     border: 1px solid color-mix(in srgb, currentColor 9%, transparent);
     border-radius: 8px;
-    background: var(--mp-signature-surface, #f5f3ed);
-    color: var(--mp-signature-ink, #111111);
+    background: #eae7df;
+    color: #272925;
     box-shadow: 0 2px 3px rgba(0, 0, 0, .08), 0 6px 15px rgba(0, 0, 0, .10);
     font-family: Georgia, "Times New Roman", Times, serif;
     font-size: 15px;
@@ -52,8 +48,15 @@
                 box-shadow 460ms cubic-bezier(.22, 1, .36, 1);
   }
 
-  .mp-signature__label { display: inline-block; }
-  .mp-signature__label strong { font-weight: 700; }
+  /* Keep the same fixed palette even if the host styles links on hover,
+     focus or after visiting them. */
+  .mp-signature:is(:link, :visited, :hover, :focus, :active) {
+    background-color: #eae7df;
+    color: #272925;
+  }
+
+  .mp-signature__label { display: inline-block; color: #272925; }
+  .mp-signature__label strong { font-weight: 700; color: #272925; }
   .mp-signature__name {
     position: relative;
     display: inline-block;
@@ -122,7 +125,7 @@
     position: absolute;
     inset: -1px;
     border-radius: inherit;
-    box-shadow: 0 0 10px 2.5px color-mix(in srgb, var(--mp-signature-glow, #d8b25c) 28%, transparent);
+    box-shadow: 0 0 10px 2.5px rgba(216, 178, 92, .28);
     opacity: 0;
     pointer-events: none;
     z-index: -1;
@@ -144,7 +147,7 @@
   .mp-signature--hunt .mp-eye-r { x: 60.5px; }
 
   .mp-signature:focus-visible {
-    outline: 2px solid var(--mp-signature-ink, #111111);
+    outline: 2px solid #272925;
     outline-offset: 4px;
   }
 
@@ -277,11 +280,11 @@
       <g class="mp-cat--eyes">
         <g class="mp-eye-track-l">
           <rect class="mp-eye-l" x="38" y="56" width="2" height="2"
-                rx="1.6" fill="var(--mp-signature-surface, #f5f3ed)"/>
+                rx="1.6" fill="#fff"/>
         </g>
         <g class="mp-eye-track-r">
           <rect class="mp-eye-r" x="66" y="56" width="2" height="2"
-                rx="1.6" fill="var(--mp-signature-surface, #f5f3ed)"/>
+                rx="1.6" fill="#fff"/>
         </g>
       </g>
       <!-- The OUTER foreleg moves; the piano-side leg keeps supporting the
