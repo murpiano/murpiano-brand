@@ -1,125 +1,124 @@
 # murpiano
 
-Описание личного бренда. Читается агентами как контекст по умолчанию при
-работе в этом репозитории и в любых проектах, где автор публикуется под
-ником murpiano.
+Personal brand description. Read by agents as default context when working
+in this repository, and in any project where the author publishes under the
+name murpiano.
 
-## 1. Кто я и что такое murpiano
+## 1. Who I am and what murpiano is
 
-murpiano — личный бренд разработчика, который также играет на пианино.
-Ник используется единообразно во всех точках присутствия: соцсети,
-авторство приложений и open-source проектов, подпись в продуктах.
-Название — слияние "мур" (кошачье мурчание) и "piano".
+murpiano is the personal brand of a developer who also plays piano. The
+handle is used consistently across every point of presence: social media,
+authorship of apps and open-source projects, and the signature embedded in
+products. The name is a fusion of "мур" (a cat's purr) and "piano".
 
-## 2. Зачем бренд
+## 2. Why the brand exists
 
-Чтобы не объяснять контекст заново в каждом проекте и каждому агенту:
-кто автор, как выглядит его идентичность, какой логотип и в какой
-ситуации использовать. Этот репозиторий — единый источник правды по
-визуальной идентичности murpiano для всех остальных проектов автора.
+So the context does not need re-explaining in every project and to every
+agent: who the author is, what their identity looks like, and which logo to
+use in which situation. This repository is the single source of truth for
+murpiano's visual identity across every other project by the author.
 
-## 3. Визуальная идентичность
+## 3. Visual identity
 
-### Маскот
+### Mascot
 
-Чёрный кот в профиль, сидящий. Тело кота сливается с клавишами
-пианино — характерный элемент, напрямую связывающий музыку и бренд.
-Хвост закручивается в толстый круглый кончик — это **слот**: в базовой
-версии бренда в нём находится символ `Ω` (омега), в версиях логотипа
-под конкретные приложения на это же место подставляется другой
-объект/иконка, характерная для приложения (пример: стопка документов —
-для приложения-буфера обмена copycat). Сам кот и клавиши — неизменный
-"корень" бренда, который не меняется от приложения к приложению;
-меняется только содержимое кружка на хвосте.
+A black cat, sitting, in profile. The cat's body merges into piano keys — a
+signature element that directly links music and the brand. The tail curls
+into a thick, round tip — this is a **slot**: in the base version of the
+brand it holds the `Ω` (omega) symbol; in per-app logo variants, a different
+object/icon characteristic of that app is placed in the same spot (example: a
+stack of documents for the clipboard app copycat). The cat and the keys
+themselves are the brand's unchanging "root", never redesigned between apps;
+only the content of the circle on the tail changes.
 
-`Ω` в базовой версии — символ бесконечного зацикливания
-(омега-комбинатор лямбда-исчисления `(λx.xx)(λx.xx)`, который при
-редукции воспроизводит сам себя). Это не декоративный знак: он
-обоснован сюжетно в анимации загрузки бренда (см. `animation/README.md`).
+`Ω` in the base version is the symbol of infinite self-reproduction (the
+omega combinator of lambda calculus, `(λx.xx)(λx.xx)`, which reproduces
+itself under reduction). It is not decorative: it is narratively grounded in
+the brand's boot animation (see `animation/README.md`).
 
-### Иерархия логотипов
+### Logo hierarchy
 
-1. **monochrome** (`logo/monochrome/`) — основной логотип бренда.
-   Чистый чёрно-белый (не кремовый фон), кот + клавиши + wordmark
-   `murpiano` + подпись `music & code`, Ω в хвосте. От него наследуется
-   вся дальнейшая вариативность.
-2. **icon-mark** (`logo/icon-mark/`) — сжатая форма monochrome для
-   мелких размеров: app icon, favicon, иконка в трее. Кот + клавиши +
-   Ω, без текста. Не отдельный логотип, а естественное упрощение
-   основного при уменьшении детализации.
-3. **primary** (`logo/primary/`) — отдельный декоративный вариант
-   ("золотая плашка", градиент, кремовый фон). Не основа для
-   вариативности приложений. Используется отдельно для витрин, мерча,
-   презентаций, где уместен объёмный/цветной стиль.
+1. **monochrome** (`logo/monochrome/`) — the brand's primary logo. Pure
+   black and white (not a cream background), cat + keys + the `murpiano`
+   wordmark + the tagline `music & code`, Ω in the tail. All further
+   variation is derived from it.
+2. **icon-mark** (`logo/icon-mark/`) — a compressed form of monochrome for
+   small sizes: app icon, favicon, tray icon. Cat + keys + Ω, no text. Not a
+   separate logo, but the natural simplification of the primary mark at
+   reduced detail.
+3. **primary** (`logo/primary/`) — a separate decorative variant (gold
+   outline on a transparent background). Not a basis for per-app variation.
+   Used on its own for showcases, merchandise, and presentations where a
+   color style fits.
 
-### Принцип "хвост-слот"
+### The "tail-slot" principle
 
-Под каждое конкретное приложение/проект делается вариант icon-mark, где
-неизменны кот, клавиши и круглая форма кончика хвоста, а внутрь кружка
-подставляется объект, который передаёт суть этого приложения. Так
-достигается узнаваемость (один и тот же силуэт кота с характерным
-круглым хвостом везде) и индивидуальность каждого продукта
-одновременно.
+For each specific app/project, an icon-mark variant is made where the cat,
+the keys, and the round tail-tip shape stay unchanged, while the object
+placed inside the circle conveys the essence of that app. This achieves
+recognizability (the same cat silhouette with its characteristic round tail
+everywhere) and each product's individuality at the same time.
 
-Примеры уже существующих вариаций (`logo/references/`):
-- `murpiano-developer-experience.png` — лого для murpiano-dx
-  (фреймворк для работы агентов в проектах автора).
-- `copycat/` — лого для приложения-буфера обмена copycat, в хвосте —
-  стопка документов.
+Examples of already-existing variations (`logo/references/`):
+- `murpiano-developer-experience.png` — the logo for murpiano-dx (the
+  framework for running agents in the author's projects).
+- `copycat/` — the logo for the clipboard app copycat; a stack of documents
+  sits in the tail.
 
-## 4. Правила использования
+## 4. Usage rules
 
-- Не менять форму и пропорции круглого кончика хвоста — это опорный
-  узнаваемый элемент, он должен быть одинаковым по силуэту во всех
-  вариациях.
-- Не красить primary (золотой вариант) в другие цвета и не использовать
-  его как основу для новых приложений — это отдельный декоративный
-  вариант, не источник вариативности.
-- Новый logo под приложение = monochrome/icon-mark с заменённым
-  содержимым хвоста. Кот и клавиши не редизайниваются.
-- Базовая версия (с Ω) используется там, где лого представляет бренд
-  murpiano в целом, а не конкретное приложение (этот репозиторий,
-  общие соцсети, профиль автора).
+- Do not change the shape or proportions of the round tail tip — it is the
+  anchor, recognizable element and must stay identical in silhouette across
+  every variation.
+- Do not recolor primary (the gold variant) into other colors, and do not
+  use it as a basis for new apps — it is a separate decorative variant, not
+  a source of variation.
+- A new app's logo = monochrome/icon-mark with the tail content replaced.
+  The cat and the keys are never redesigned.
+- The base version (with Ω) is used wherever the logo represents the
+  murpiano brand as a whole rather than a specific app (this repository,
+  general social media, the author's profile).
 
-## 5. Подпись авторства
+## 5. Authorship signature
 
-Во всех приложениях, в области экрана настроек:
+In every app, in the settings screen area:
 
 ```
-Authored by murpiano [иконка]
+Authored by murpiano [icon]
 ```
 
-- **Вид и содержимое — фиксированы, это бренд-правило.** Текст + иконка —
-  один неразрывный элемент (как один компонент), их нельзя разносить по
-  разным местам интерфейса, убирать иконку отдельно от текста или менять
-  текст. Вся строка — кликабельная ссылка на `https://github.com/murpiano`.
-  Иконка — `logo/icon-mark/murpiano-icon-mark.png`, без изменений. Текст не
-  переводится и не меняется от приложения к приложению.
-- **Палитра плашки — адаптивная, задаётся отдельно под каждый проект.**
-  `snippet.html` принимает цвет через CSS-переменные на ссылке или
-  предке (`--mp-signature-surface`, `--mp-signature-ink`, опционально
-  `--mp-signature-cat`, `--mp-signature-glow`); без них — светлый вариант
-  по умолчанию. Конкретные значения для проекта согласуются с пользователем
-  отдельно под каждый случай — агент не выбирает их самостоятельно.
-  Клавиши пианино, белки глаз кота и символ Ω всегда остаются чистым белым
-  (`#fff`) независимо от палитры.
-- **Место на экране — не фиксировано, решается отдельно под каждое
-  приложение** исходя из его разметки экрана настроек (может быть внизу
-  отдельной строкой, слева от кнопки закрытия, в углу — как угодно, пока
-  сам элемент остаётся целым и кликабельным).
-- Готовые варианты: `logo/signature/murpiano-signature.png` (и `@2x` для
-  retina) — растровый вариант целиком; `logo/signature/snippet.html` —
-  HTML/CSS-реализация для веб-приложений.
+- **Look and content are fixed — this is a brand rule.** Text + icon form
+  one inseparable element (treat it as a single component): they cannot be
+  split across different places in the interface, the icon cannot be
+  removed separately from the text, and the text cannot be changed. The
+  whole line is a clickable link to `https://github.com/murpiano`. The
+  icon is `logo/icon-mark/murpiano-icon-mark.png`, unmodified. The text is
+  never translated or changed from app to app.
+- **The plaque palette is adaptive, set separately per project.**
+  `snippet.html` takes its colors from CSS custom properties on the link or
+  an ancestor (`--mp-signature-surface`, `--mp-signature-ink`, optionally
+  `--mp-signature-cat`, `--mp-signature-glow`); without them, it falls back
+  to a light default. The actual values for a given project are agreed with
+  the user separately, case by case — an agent never picks them on its own.
+  The piano keys, the cat's eye whites, and the Ω always stay pure white
+  (`#fff`) regardless of the palette.
+- **On-screen placement is not fixed, decided separately per app** based on
+  that app's settings-screen layout (can be a standalone line at the bottom,
+  to the left of the close button, in a corner — anything, as long as the
+  element itself stays intact and clickable).
+- Ready-made variants: `logo/signature/murpiano-signature.png` (and `@2x`
+  for retina) — the flattened raster version; `logo/signature/snippet.html`
+  — the HTML/CSS implementation for web apps.
 
-## 6. Структура репозитория
+## 6. Repository structure
 
-- `logo/primary/` — цветной декоративный логотип.
-- `logo/monochrome/` — основной чёрно-белый логотип (источник
-  вариативности).
-- `logo/icon-mark/` — сжатая форма для мелких размеров.
-- `logo/references/` — примеры уже выпущенных вариаций лого под
-  конкретные приложения (сделаны как референс для будущих вариаций, не
-  как часть самого бренд-гайда).
-- `logo/signature/` — готовая подпись авторства (растр + HTML/CSS) для
-  вставки в настройки приложений.
-- `animation/` — сценарий анимированной заставки/лоадера бренда.
+- `logo/primary/` — the color decorative logo.
+- `logo/monochrome/` — the primary black-and-white logo (source of
+  variation).
+- `logo/icon-mark/` — the compressed form for small sizes.
+- `logo/references/` — examples of already-shipped logo variations for
+  specific apps (kept as reference for future variations, not part of the
+  brand guide itself).
+- `logo/signature/` — the ready-made authorship signature (raster + HTML/CSS)
+  for inserting into app settings.
+- `animation/` — the storyboard for the brand's animated boot/loader.
