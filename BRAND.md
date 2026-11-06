@@ -94,15 +94,11 @@ Authored by murpiano [icon]
   whole line is a clickable link to `https://github.com/murpiano`. The
   icon is `logo/icon-mark/murpiano-icon-mark.png`, unmodified. The text is
   never translated or changed from app to app.
-- **Only the plaque background and the text color are adaptive, set
-  separately per project.** `snippet.html` takes them from CSS custom
-  properties on the link or an ancestor (`--mp-signature-surface`,
-  `--mp-signature-ink`); without them, it falls back to a light default.
-  The actual values for a given project are agreed with the user
-  separately, case by case — an agent never picks them on its own. The cat
-  silhouette and the piano bed are always pure black (`#000`); the piano
-  keys and the idle-frame eye and Ω are always pure white (`#fff`). The
-  hover frame's two tracking eyes follow the plaque background color.
+- **The palette is fixed — the same everywhere, not themeable.** The
+  plaque background is `#eae7df`, the text is `#272925`, the cat
+  silhouette and the piano bed are pure black (`#000`), and the piano keys
+  and the idle-frame eye and Ω are pure white (`#fff`). Every embedding of
+  the signature looks identical regardless of the host app's own theme.
 - **On-screen placement is not fixed, decided separately per app** based on
   that app's settings-screen layout (can be a standalone line at the bottom,
   to the left of the close button, in a corner — anything, as long as the
