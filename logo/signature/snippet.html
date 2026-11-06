@@ -6,8 +6,24 @@
        --mp-signature-glow: #d8b25c;     (optional hover glow)
      The cat silhouette and piano bed are always pure #000; the piano keys
      and the idle-frame eye/omega are always pure #fff — never themed. The
-     hover-frame's two tracking eyes stay tied to --mp-signature-surface. -->
+     hover-frame's two tracking eyes stay tied to --mp-signature-surface.
+     Markup keeps a .mp-signature-zone wrapper around the actual <a>: the
+     zone is the hover/pointer target and is never transformed, while the
+     lift (translateY) is applied only to the inner .mp-signature. A naive
+     single-element version, where the hovered box itself moves on :hover,
+     lets a stationary cursor sit outside the element's new (lifted)
+     bounds and the hover state flickers on/off in a loop. Do not merge
+     the zone and the plaque back into one element. -->
+
 <style>
+  .mp-signature-zone {
+    /* Same footprint as the plaque, not bigger — but never transformed
+       itself. The lift below moves only the inner .mp-signature, so a
+       stationary cursor can never be nudged out from under the hover
+       target; the hover only ends when the pointer actually moves away. */
+    display: inline-block;
+  }
+
   .mp-signature {
     box-sizing: border-box;
     display: inline-flex;
@@ -97,8 +113,8 @@
      driven by JS (attack -> synced loop -> release-from-current-value), not
      CSS keyframes, so pointerleave can decay smoothly from wherever the
      cycle currently is instead of snapping. */
-  .mp-signature:hover,
-  .mp-signature:focus {
+  .mp-signature-zone:hover .mp-signature,
+  .mp-signature-zone:focus-within .mp-signature {
     transform: translateY(-2px);
   }
 
@@ -155,8 +171,8 @@
     .mp-cat--eyes,
     .mp-eye-track-l,
     .mp-eye-track-r { transition: none; }
-    .mp-signature:hover,
-    .mp-signature:focus,
+    .mp-signature-zone:hover .mp-signature,
+    .mp-signature-zone:focus-within .mp-signature,
     .mp-signature:active { transform: none; animation: none; }
     .mp-signature--eyes-on,
     .mp-signature--eyes-on .mp-eye-l,
@@ -165,6 +181,7 @@
 </style>
 
 <!-- Replace href with the desired portfolio URL if necessary. -->
+<span class="mp-signature-zone">
 <a class="mp-signature"
    href="https://github.com/murpiano"
    target="_blank"
@@ -296,6 +313,7 @@
       </g>
   </svg>
 </a>
+</span>
 
 <script>
   (function () {
@@ -328,6 +346,10 @@
     document.querySelectorAll('.mp-signature').forEach(function (sig) {
       const svg = sig.querySelector('.mp-signature__mark');
       if (!svg) return;
+      // Pointer events bind to the static outer zone, not the plaque
+      // itself (which is the thing that visually lifts), so a stationary
+      // cursor is never nudged out of hover by the plaque's own transform.
+      const zone = sig.closest('.mp-signature-zone') || sig;
       const tracks = EYES.map(function (e) {
         return { el: svg.querySelector(e.track), cx: e.cx, cy: e.cy };
       });
@@ -752,20 +774,20 @@
         // Do not cancel the frame: the name must finish wobbling after exit.
       }
 
-      sig.addEventListener('pointerenter', function (ev) {
+      zone.addEventListener('pointerenter', function (ev) {
         if (ev.pointerType === 'touch') return;
         hovering = true;
         pointer = { x: ev.clientX, y: ev.clientY };
         begin();
         updateEyes(ev.clientX, ev.clientY);
       });
-      sig.addEventListener('pointermove', function (ev) {
+      zone.addEventListener('pointermove', function (ev) {
         if (ev.pointerType === 'touch') return;
         pointer = { x: ev.clientX, y: ev.clientY };
         updateEyes(ev.clientX, ev.clientY);
         checkReach();
       });
-      sig.addEventListener('pointerleave', function () {
+      zone.addEventListener('pointerleave', function () {
         hovering = false;
         pointer = null;
         setHunting(false);
