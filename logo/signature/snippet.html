@@ -1,10 +1,12 @@
 <!-- murpiano signature: standalone HTML/CSS/SVG; paste directly into a page.
-     Theme from the link or any ancestor, for example:
+     Only the plaque background and the text color are theme-adjustable, set
+     from the link or any ancestor, for example:
        --mp-signature-surface: #24333e;  (plaque background)
        --mp-signature-ink: #f4f6fa;      (text)
-       --mp-signature-cat: #101820;      (optional silhouette color)
-       --mp-signature-glow: #d8b25c;    (optional hover glow)
-     Piano keys, the idle eye and the omega stay pure #fff in every theme. -->
+       --mp-signature-glow: #d8b25c;     (optional hover glow)
+     The cat silhouette and piano bed are always pure #000; the piano keys
+     and the idle-frame eye/omega are always pure #fff — never themed. The
+     hover-frame's two tracking eyes stay tied to --mp-signature-surface. -->
 <style>
   .mp-signature {
     box-sizing: border-box;
@@ -58,7 +60,9 @@
     flex: 0 0 auto;
     width: 36px;
     height: 41px;
-    color: var(--mp-signature-cat, var(--mp-signature-ink, #111111));
+    /* The cat silhouette and piano bed are always strictly black — not
+       theme-adjustable. Only the plaque background and the text color are. */
+    color: #000;
     /* The reaching paw must be able to cross the gap above the name. */
     overflow: visible;
   }
@@ -102,7 +106,7 @@
     position: absolute;
     inset: -1px;
     border-radius: inherit;
-    box-shadow: 0 0 20px 5px color-mix(in srgb, var(--mp-signature-glow, #d8b25c) 55%, transparent);
+    box-shadow: 0 0 10px 2.5px color-mix(in srgb, var(--mp-signature-glow, #d8b25c) 28%, transparent);
     opacity: 0;
     pointer-events: none;
     z-index: -1;
