@@ -1,81 +1,79 @@
 # murpiano boot sequence
 
-Анимированная заставка/лоадер бренда murpiano. Используется при загрузке
-сайтов и приложений: проигрывается один раз, заканчивается формированием
-статичного лого ([`logo/icon-mark`](../logo/icon-mark)) и его переездом на
-место, где лого обычно живёт в UI (favicon-slot, иконка приложения, угол
-хедера).
+The murpiano brand's animated splash/loader. Used while sites and apps are
+loading: it plays once and ends by forming the static logo
+([`logo/icon-mark`](../logo/icon-mark)) and moving it to wherever the logo
+normally lives in the UI (the favicon slot, the app icon, a header corner).
 
-Идея: музыка и код сталкиваются буквально на экране — кошка натыкается на
-бесконечный цикл лямбда-исчисления, система виснет, из сбоя рождается лого.
+The idea: music and code collide literally on screen — the cat runs into
+lambda calculus's infinite loop, the system hangs, and the logo is born out
+of the failure.
 
-## Сценарий (зафиксировано, v1)
+## Storyboard (locked, v1)
 
-1. **Клавиши лежат.** Пианинная клавиатура в состоянии покоя, ничего не
-   происходит.
-2. **Кошка подходит** к клавиатуре.
-3. **Один вопросительный мяук** — кошка смотрит на что-то новое,
-   неизведанное (не испуг, не требование, именно любопытство).
-4. **Кошка пробегает по клавишам** слева направо.
-5. Пока кошка бежит — звучит **звук печати в терминале** (механическая
-   клавиатура/телетайп), **примерно** синхронно с шагами по клавишам
-   (символов ~20, больше, чем кошка физически успевает нажать за пробег —
-   полного 1:1 соответствия нет и не нужно).
-6. Одновременно **над клавиатурой и бегущей кошкой** появляются символы
-   `(λx. x x)(λx. x x)` — каждый символ "печатается" при нажатии
-   соответствующей клавиши: возникает с прозрачностью 0 и доходит до
-   полного цвета, по мере движения кошки строка выражения собирается
-   целиком.
-7. **Последняя клавиша → последний символ `)`.** В момент завершения
-   выражения происходит самоприменение — зацикливание. Звучит **системный
-   bip** (ошибка).
-8. **Кошка спрыгивает** с последней клавиши — не реакция на сбой, а
-   естественное продолжение бега слева направо: клавиши закончились, она
-   бы побежала дальше, если бы не зацикливание.
-9. Из-за зацикливания **в центре клавиатуры рождается воронка**.
-10. Воронка **затягивает внутрь**: клавиши, код сверху, кошку — всё это
-    **деформируется по мере затягивания** (классическое искажение
-    "воронки", не мгновенное исчезновение).
-11. Когда всё утянуто и исчезло в центре — воронка **не меняет
-    направление вращения**, продолжает крутиться в ту же сторону, и
-    именно из этого вращения **выползает уже готовый, финальный лого**
-    (icon-mark) — вращение не реверсируется, разворачивается сам процесс
-    (засасывание → выдача), а не ось вращения.
-12. Как только лого полностью сформирован — **воронка растворяется**.
-13. **Лого едет** на своё итоговое место в интерфейсе (favicon-зона,
-    иконка приложения, угол хедера) и там фиксируется.
+1. **The keys sit idle.** The piano keyboard is at rest, nothing happening.
+2. **The cat approaches** the keyboard.
+3. **One questioning meow** — the cat looks at something new, unfamiliar
+   (not fear, not a demand — specifically curiosity).
+4. **The cat runs across the keys** left to right.
+5. While the cat runs, a **terminal typing sound** plays (mechanical
+   keyboard/teletype), **roughly** in sync with its steps on the keys
+   (~20 characters, more than the cat could physically trigger during the
+   run — there is no full 1:1 correspondence, and none is needed).
+6. At the same time, **above the keyboard and the running cat**, the symbols
+   `(λx. x x)(λx. x x)` appear — each character "types" as the matching key
+   is struck: it fades in from 0 opacity to full color, and the expression's
+   string assembles in full as the cat moves.
+7. **The last key → the last character, `)`.** The moment the expression
+   completes, self-application happens — the infinite loop. A **system
+   beep** sounds (an error).
+8. **The cat jumps off** the last key — not a reaction to the glitch, but the
+   natural continuation of its left-to-right run: the keys ran out, and it
+   would have kept running if not for the loop.
+9. Because of the loop, **a vortex is born at the center of the keyboard**.
+10. The vortex **pulls everything inward**: the keys, the code above, the
+    cat — all of it **deforms as it gets pulled in** (a classic vortex
+    distortion, not an instant disappearance).
+11. Once everything has been pulled in and vanished at the center, the vortex
+    **does not reverse its spin direction** — it keeps turning the same
+    way, and it is from that same rotation that **the final, finished logo**
+    (icon-mark) **emerges** — the rotation is not reversed; the process
+    itself reverses (sucking in → giving out), not the rotation axis.
+12. As soon as the logo is fully formed, **the vortex dissolves**.
+13. **The logo travels** to its final place in the UI (the favicon zone, the
+    app icon, a header corner) and settles there.
 
-## Почему так, а не иначе
+## Why it's built this way
 
-- `(λx. x x)(λx. x x)` — классический Omega-комбинатор: единственное
-  выражение лямбда-исчисления, которое при редукции бесконечно
-  воспроизводит само себя. Это не случайный "код для вида" — это причина
-  зацикливания и bip'а, сюжетно обоснована.
-- Символ `Ω`, уже используемый в хвосте icon-mark/primary лого — прямое
-  следствие этой сцены: ошибка сворачивается в тот самый символ, который
-  потом живёт в статичном лого.
-- Кошка не просто декорация — её реакции (любопытство → бег → испуг от
-  сбоя) несут весь эмоциональный ритм ролика.
+- `(λx. x x)(λx. x x)` is the classic Omega combinator: the one lambda
+  calculus expression that reproduces itself infinitely under reduction.
+  It is not arbitrary "code for show" — it is the actual cause of the loop
+  and the beep, grounded in the story.
+- The `Ω` symbol, already used in the tail of the icon-mark/primary logo, is
+  a direct consequence of this scene: the error collapses into the very
+  symbol that then lives on in the static logo.
+- The cat is not mere decoration — its reactions (curiosity → running →
+  startled by the glitch) carry the clip's entire emotional rhythm.
 
-## Открытые технические вопросы (на этап прототипирования/реализации)
+## Open technical questions (for the prototyping/implementation stage)
 
-- Длительность по бить-ам: ориентир на весь ролик ~1–3 сек (см. прошлое
-  обсуждение), нужно разложить по каждому из 13 шагов и проверить, не
-  раздражает ли при повторных загрузках.
-- Звук: системный bip и звук печати — синтезируемые/библиотечные; мяу и
-  шипение/реакция кошки — нужен реальный sound-asset (не синтез), либо
-  запись, либо лицензированный SFX.
-- Медиум реализации: web (Lottie/CSS/SVG/WebGL) решается легко; нативные
-  приложения — у ОС свой системный splash, кастомную анимацию туда
-  вставить нельзя, там это будет "анимация сразу после старта", а не
-  часть настоящей загрузки. Нужно решить, запускаем ли везде одинаково
-  или по-разному для web/native.
-- Деформация в воронке — технически это либо SVG filter (turbulence/
-  displacement map), либо WebGL шейдер; чистым CSS правдоподобно не
-  сделать.
+- Timing per beat: the whole clip should land around ~1-3 sec (per earlier
+  discussion); needs to be broken down across each of the 13 steps and
+  checked for annoyance on repeated loads.
+- Sound: the system beep and the typing sound can be synthesized/stock; the
+  meow and the cat's hiss/startle reaction need a real sound asset (not
+  synthesized) — either a recording or licensed SFX.
+- Implementation medium: easy on web (Lottie/CSS/SVG/WebGL); native apps
+  have their own OS-level splash screen and cannot host a custom animation
+  there — there it would be "an animation right after launch" rather than
+  part of the actual loading. Needs a decision on whether it runs the same
+  way everywhere or differently for web vs. native.
+- Vortex deformation: technically either an SVG filter (turbulence/
+  displacement map) or a WebGL shader; not convincingly achievable in plain
+  CSS.
 
-## Статус
+## Status
 
-Сценарий согласован с автором бренда. Следующий шаг — черновой
-прототип (тайминг/воронка/деформация) перед написанием финального плана
-реализации.
+The storyboard is approved by the brand's author. Next step: a rough
+prototype (timing/vortex/deformation) before writing the final
+implementation plan.
