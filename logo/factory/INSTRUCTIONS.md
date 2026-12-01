@@ -20,7 +20,8 @@ identical to the original.
 The only change: inside the black circle at the tip of the cat's tail (upper-right area),
 remove the Ω symbol and replace it with the content described above.
 The content can be anything — one or several icons, symbols, text, any colors.
-Keep the black circle itself exactly as in the original — only its interior content changes.
+Keep the black circle exactly as in the original — its size, position, and shape must not change.
+All new content must fit within the circle's original boundaries.
 
 Output: 1024×1024 px PNG.
 
