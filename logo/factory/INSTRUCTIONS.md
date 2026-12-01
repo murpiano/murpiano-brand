@@ -18,8 +18,8 @@ white background, and thick black rounded-rectangle border must remain absolutel
 identical to the original.
 
 The only change: inside the black circle at the tip of the cat's tail (upper-right area),
-remove the Ω symbol and replace it with the symbol described above.
-The new symbol should be white (you may add one color accent if it fits the concept).
+remove the Ω symbol and replace it with the content described above.
+The content can be anything — one or several icons, symbols, text, any colors.
 Keep the black circle itself exactly as in the original — only its interior content changes.
 
 Output: 1024×1024 px PNG.
