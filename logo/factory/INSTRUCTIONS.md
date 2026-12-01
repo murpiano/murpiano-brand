@@ -1,87 +1,103 @@
 # Logo factory — instructions for AI image generation
 
-## Reference images (look at these first)
+## Purpose
 
-| File | What it shows |
-|------|---------------|
-| `references/catFlip-logo.png` | **`<app>-logo.png` example** — white square, no border or circle, app symbol centered (here: outline A and F letters + blue exchange arrows) |
-| `references/catFlip.png` | **`<app>.png` example** — full composition: cat + piano keys + thick rounded-rect border. Tail ball is black; inside it: white A/F letters + blue arrows |
-| `murpiano-brand-original.png` | **Base template** — same composition with Ω in the tail ball instead of an app symbol |
-| `archive/` | Earlier examples from other apps — for extra context, not canonical |
-
-The catFlip pair is the canonical reference. When in doubt, match it.
+Every murpiano app gets two logo files. This document explains what they are
+and how to generate them. The visual content of each logo is **unique per app**
+and comes from the owner — do not copy elements from the reference images.
 
 ---
 
-## What you produce
-
-For every new app, exactly **two PNG files** at 1024×1024:
+## Two files per app
 
 | File | Description |
 |------|-------------|
-| `<app>-logo.png` | Standalone app icon — white background, the app symbol centered, may include color accent |
-| `<app>.png` | Full composition — cat + piano + rounded-rect border, app symbol placed in the black tail ball |
+| `<app>-logo.png` | App symbol only. White square, no border. Symbol composed to fit a circle. |
+| `<app>.png` | Full brand icon: cat + piano + rounded-rect border. App symbol placed inside the black tail ball. |
 
 ---
 
-## `<app>-logo.png` — standalone icon
+## Reference images — format only, not content
 
-**Visual spec** (from catFlip-logo.png):
-- Background: white `#FFFFFF`, plain square — no border, no circle outline, no clipping mask
-- App symbol is **composed within an imaginary circle** that fills most of the canvas — so it fits naturally inside the tail ball of `<app>.png` when placed there
-- May use one accent color (catFlip uses blue `#2196F3` for arrows; letters are light-gray outline)
-- Style: clean, minimal, vector-like. No text labels, no shadows, no gradients.
-- Canvas: 1024×1024 px PNG
+Look at the files in `references/` to understand the **format**:
 
-**Prompt for AI image generation:**
+- `references/catFlip-logo.png` — shows what `<app>-logo.png` looks like: white background,
+  symbol fills the frame, designed to sit inside a circle
+- `references/catFlip.png` — shows what `<app>.png` looks like: cat silhouette + piano keys +
+  thick rounded-rect border + black tail ball with the symbol inside
 
-```
-A minimal app icon on a plain white background, no border, no circle outline.
-The symbol is designed with a circular composition in mind — all elements
-fit within an imaginary circle centered on the canvas.
-The symbol represents: [DESCRIBE THE APP SYMBOL HERE].
-[DESCRIBE COLOR SCHEME: e.g. "Blue accent color for the main element, light gray for secondary shapes."]
-Clean vector style, no text, no shadows, no gradients, no background texture.
-1:1 square canvas, 1024x1024.
-```
-
-> Example for catFlip: "A↔F font conversion symbol: ghost-outline capital A (top-left) and ghost-outline capital F (bottom-right), with two curved blue arrows showing exchange between them."
+**The catFlip symbol (letters A, F, blue arrows) is specific to that app.**
+Do not copy it. The symbol for a new app will be completely different.
 
 ---
 
-## `<app>.png` — full composition
+## Step 0 — Ask the owner
 
-The cat silhouette, piano keys, and rounded-rect border are **never redesigned**.
-Only the content of the black tail ball changes.
+Before generating anything, ask:
 
-**Visual spec** (from catFlip.png):
-- Background: white `#FFFFFF`
-- Border: thick solid black rounded rectangle (~40px radius, ~24px stroke)
-- Cat: solid black silhouette, sitting, facing left; tail curls up to the right
-- Piano keys: visible at cat's base, black and white
-- Tail ball: solid black circle (~160px diameter at 1024×1024 scale); sits at the tip of the curled tail, upper-right area
-- Inside tail ball: app symbol in white + accent color (same as `<app>-logo.png`)
+> What symbol or icon should represent this app in the tail circle?
+> Describe it, or attach a sketch / reference image.
 
-### Option A — inpainting (use when AI supports image+mask)
+Only proceed once you have the answer. Do not invent a symbol.
 
-1. Upload `murpiano-brand-original.png` as the base image.
-2. Mask only the tail ball area (the small black circle at the tail tip, upper-right).
-3. Inpaint prompt:
+---
+
+## `<app>-logo.png` — the app symbol
+
+**Spec:**
+- 1024×1024 px PNG, white `#FFFFFF` background
+- No border, no circle outline — plain white square
+- Symbol fills most of the canvas and is **designed to fit inside a circle**:
+  all elements stay within an imaginary circle centered on the canvas
+- Color: use whatever fits the app — could be black-only, could have color accents,
+  could be fully colored. There is no required color scheme.
+- Style: clean, minimal, vector-like. No text that would be unreadable at small sizes,
+  no shadows, no gradients unless the owner specifies.
+
+**Prompt template for AI image generation:**
 
 ```
-Replace the Ω symbol inside the black circle on the cat's tail tip with:
-[DESCRIBE THE APP SYMBOL — same as logo prompt above].
-Keep the rest pixel-perfect: cat silhouette, piano keys, border, background.
-Symbol in white[+ accent color if applicable]. Minimal, clean vector style.
+A minimal app icon on a plain white background. No border, no circle outline.
+All elements fit within an imaginary circle centered on the canvas — circular composition.
+The symbol represents: [OWNER'S DESCRIPTION OF THE APP SYMBOL].
+[COLOR NOTE from owner, or "black and white only" if none given.]
+Clean, minimal, vector style. 1:1 square canvas, 1024x1024 px.
+No shadows, no gradients, no decorative backgrounds.
+```
+
+---
+
+## `<app>.png` — full brand composition
+
+The cat silhouette, piano keys, and rounded-rect border **never change**.
+Only the content of the black tail ball is replaced.
+
+**Spec:**
+- 1024×1024 px PNG, white `#FFFFFF` background
+- Thick black rounded rectangle border
+- Black cat silhouette + piano keys (from `murpiano-brand-original.png`)
+- Black tail ball (upper-right area, ~160px at 1024 scale); contains the app symbol in white
+  (or white + accent color if the symbol uses color)
+
+### Option A — inpainting
+
+1. Upload `murpiano-brand-original.png` as the base.
+2. Mask only the tail ball (the black circle at the tail tip, upper-right).
+3. Inpaint:
+
+```
+Replace the Ω inside the black circle with: [OWNER'S SYMBOL DESCRIPTION].
+Keep everything else unchanged: cat, piano, border, background.
+Symbol in white[, with accent color if applicable]. Minimal, clean.
 ```
 
 4. If the cat or piano is distorted, tighten the mask and retry.
 
-### Option B — manual composite (always reliable)
+### Option B — manual composite (reliable)
 
-1. Open `murpiano-brand-original.png` in an image editor (Photoshop, Figma, GIMP, etc.).
-2. Erase the Ω inside the tail ball.
-3. Import the app symbol (from `<app>-logo.png` or draw it fresh) and place it inside the tail ball, scaled to fit (~160px).
+1. Open `murpiano-brand-original.png` in an image editor.
+2. Erase the Ω from the tail ball.
+3. Place the app symbol (from `<app>-logo.png` or drawn fresh) inside the tail ball.
 4. Export as `<app>.png` at 1024×1024 px.
 
 ---
@@ -90,23 +106,20 @@ Symbol in white[+ accent color if applicable]. Minimal, clean vector style.
 
 | Property | `<app>-logo.png` | `<app>.png` |
 |----------|-----------------|-------------|
-| Background | White, no visible border | White |
-| Outer shape | None — plain square, but symbol composed circularly | Rounded rectangle, thick black stroke |
-| App symbol | Large, centered, full color | Small, inside black tail ball |
-| Symbol colors | White + 1 accent color | White + same accent color |
+| Background | White, no border | White |
+| Outer shape | None — plain square, circular composition | Rounded rectangle, thick black stroke |
+| App symbol | Large, fills canvas, any color | Small, inside black tail ball, white or white+color |
 | Canvas | 1024×1024 px | 1024×1024 px |
-| File format | PNG | PNG |
 
 ---
 
 ## Checklist
 
-- [ ] Look at `references/catFlip-logo.png` and `references/catFlip.png` before starting
-- [ ] Confirm app symbol with the owner (what it represents, any color preference)
-- [ ] Generate `<app>-logo.png` — white background, full-size symbol
+- [ ] Ask the owner what symbol goes in the tail circle — do not guess
+- [ ] Generate `<app>-logo.png` — white square, circular composition, owner's symbol
 - [ ] Generate `<app>.png` — full composition with symbol in tail ball
 - [ ] Cat body and piano keys unchanged from original
-- [ ] Both files: 1024×1024 px PNG, named after the project's short lowercase name
+- [ ] Both files: 1024×1024 px PNG, lowercase project name
 
 ---
 
