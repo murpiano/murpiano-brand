@@ -3,18 +3,15 @@
 Скопируй весь текст ниже в AI-чат. Прикрепи файл `murpiano-brand-original.png`.
 Замени текст в квадратных скобках на описание нужного символа.
 
-После получения файла — вырежи хвостовой круг из результата в фотошопе:
-это и будет логотип (`<name-logo>.png`). Так они гарантированно будут идентичны.
-
 ---
 
-I'm attaching the original logo image. Generate one file based on it.
+I'm attaching the original logo image. I need you to generate two files.
 
 **[DESCRIBE THE CONTENT FOR THE TAIL CIRCLE — what should replace the Ω]**
 
 ---
 
-## File — Full brand icon
+## File 1 — Full brand icon
 
 Reproduce the attached image **pixel-perfectly**: the cat silhouette, piano keys,
 white background, and thick black rounded-rectangle border must remain absolutely
@@ -33,3 +30,13 @@ Rules for the tail circle content:
 - Any colors are allowed; content can be anything that fits the concept
 
 Output: 1024×1024 px PNG.
+
+---
+
+## File 2 — Icon symbol
+
+Crop the tail circle from File 1 exactly and give it as a separate image.
+The content must be **100% identical** to what is inside the tail circle in File 1 —
+do not redraw or regenerate it, just extract it.
+
+Output: 1024×1024 px PNG, square canvas, white background.
