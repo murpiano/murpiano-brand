@@ -28,7 +28,7 @@ For every new app, exactly **two PNG files** at 1024×1024:
 
 **Visual spec** (from catFlip-logo.png):
 - Background: white `#FFFFFF`, plain square — no border, no circle outline, no clipping mask
-- App symbol fills most of the canvas, centered
+- App symbol is **composed within an imaginary circle** that fills most of the canvas — so it fits naturally inside the tail ball of `<app>.png` when placed there
 - May use one accent color (catFlip uses blue `#2196F3` for arrows; letters are light-gray outline)
 - Style: clean, minimal, vector-like. No text labels, no shadows, no gradients.
 - Canvas: 1024×1024 px PNG
@@ -36,12 +36,13 @@ For every new app, exactly **two PNG files** at 1024×1024:
 **Prompt for AI image generation:**
 
 ```
-A minimal app icon on a white background.
-Circular composition, centered symbol.
+A minimal app icon on a plain white background, no border, no circle outline.
+The symbol is designed with a circular composition in mind — all elements
+fit within an imaginary circle centered on the canvas.
 The symbol represents: [DESCRIBE THE APP SYMBOL HERE].
 [DESCRIBE COLOR SCHEME: e.g. "Blue accent color for the main element, light gray for secondary shapes."]
 Clean vector style, no text, no shadows, no gradients, no background texture.
-1:1 square canvas.
+1:1 square canvas, 1024x1024.
 ```
 
 > Example for catFlip: "A↔F font conversion symbol: ghost-outline capital A (top-left) and ghost-outline capital F (bottom-right), with two curved blue arrows showing exchange between them."
@@ -89,8 +90,8 @@ Symbol in white[+ accent color if applicable]. Minimal, clean vector style.
 
 | Property | `<app>-logo.png` | `<app>.png` |
 |----------|-----------------|-------------|
-| Background | White, no border or circle | White |
-| Outer shape | None — plain square canvas | Rounded rectangle, thick black stroke |
+| Background | White, no visible border | White |
+| Outer shape | None — plain square, but symbol composed circularly | Rounded rectangle, thick black stroke |
 | App symbol | Large, centered, full color | Small, inside black tail ball |
 | Symbol colors | White + 1 accent color | White + same accent color |
 | Canvas | 1024×1024 px | 1024×1024 px |
