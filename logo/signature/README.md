@@ -1,13 +1,13 @@
 # Authorship signature variants
 
-Two ready-made implementations of the "Authored by murpiano" badge.
-Both share the same HTML structure, palette, and CSS rules.
+Three ready-made implementations of the "Authored by murpiano" badge.
+All share the same HTML structure, palette, and CSS rules.
 
 ## Variants
 
-### Dynamic (default)
+### Dynamic — pointer (default)
 
-**`snippet.html`** — full interactive experience.
+**`snippet.html`** — full interactive experience for desktop/pointer devices.
 
 On hover, the cat wakes up: its face turns forward, eyes open and follow the
 cursor, the paw reaches out and rests on the name, and the name tilts slightly
@@ -19,6 +19,23 @@ hovered. All motion respects `prefers-reduced-motion`. Requires a small inline
 **This is the default to offer when adding the signature to a project.**
 It has been in production since copycat; the interaction logic is also available
 as a TypeScript module for React projects (see below).
+
+### Dynamic — touch
+
+**`snippet-touch.html`** — scroll- and tap-driven variant for mobile/tablet
+where there is no cursor.
+
+When the badge becomes fully visible in the viewport, the cat wakes on its
+own: eyes open (golden glow breathes on eyes and badge perimeter), the paw
+reaches out and rests on the name, the name tilts. Scrolling the badge out
+and back in replays the full sequence. On tap, the cat swats three times at a
+fixed point above the end of the name; eyes grow progressively larger and stay
+enlarged with each swat; badge glow jumps to maximum during the swats; then
+the GitHub link opens (~2 s after tap). All motion respects
+`prefers-reduced-motion`. Requires a small inline `<script>` block.
+
+Use when targeting a touch-only surface (mobile settings screen, tablet app)
+where hover events are not available.
 
 ### Static
 

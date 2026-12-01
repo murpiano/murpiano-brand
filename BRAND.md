@@ -106,10 +106,15 @@ Authored by murpiano [icon]
 - Ready-made variants:
   - `logo/signature/murpiano-signature.png` (and `@2x` for retina) — the
     flattened raster version for contexts where HTML is unavailable.
-  - `logo/signature/snippet.html` — **dynamic** (default for web). Full
-    interactive experience: on hover the cat wakes, eyes follow the cursor,
-    the paw reaches out and rests on the name, golden glow breathes around
-    the badge. Requires a small inline `<script>` block.
+  - `logo/signature/snippet.html` — **dynamic, pointer** (default for web).
+    Full interactive experience: on hover the cat wakes, eyes follow the
+    cursor, the paw reaches out and rests on the name, golden glow breathes
+    around the badge. Requires a small inline `<script>` block.
+  - `logo/signature/snippet-touch.html` — **dynamic, touch**. For
+    mobile/tablet surfaces with no cursor. The cat wakes when the badge
+    scrolls fully into view; on tap the cat swats three times with
+    progressive eye growth and a badge glow, then the link opens (~2 s).
+    Requires a small inline `<script>` block.
   - `logo/signature/snippet-static.html` — **static** (CSS only). The badge
     lifts 2 px on hover; the cat stays in its idle frame. Use when the
     target environment does not allow inline scripts.
