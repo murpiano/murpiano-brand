@@ -10,6 +10,8 @@
 The brand identity of murpiano — a personal brand for a developer who also
 plays piano, used across social media and as the author name on shipped apps.
 
+[![License: All rights reserved](https://img.shields.io/badge/license-All%20rights%20reserved-informational)](LICENSE)
+
 [About](#about) · [Rough edges](#rough-edges)
 
 ## About
@@ -47,4 +49,4 @@ lives in [animation/README.md](animation/README.md).
 
 ---
 
-<sub>[Bogdan Trotsenko](https://github.com/murpiano) · [murpiano](https://github.com/murpiano) · [Telegram](https://t.me/murpiano) · [All rights reserved](LICENSE)</sub>
+<a href="https://github.com/murpiano"><img src="logo/signature/murpiano-signature.png" alt="Authored by murpiano" height="75"></a>
