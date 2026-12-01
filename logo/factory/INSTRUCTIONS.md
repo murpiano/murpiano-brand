@@ -4,7 +4,7 @@
 
 | File | What it shows |
 |------|---------------|
-| `references/catFlip-logo.png` | **`<app>-logo.png` example** — standalone app icon: white background, app-specific symbol (here: outline A and F letters + blue exchange arrows) |
+| `references/catFlip-logo.png` | **`<app>-logo.png` example** — white square, no border or circle, app symbol centered (here: outline A and F letters + blue exchange arrows) |
 | `references/catFlip.png` | **`<app>.png` example** — full composition: cat + piano keys + thick rounded-rect border. Tail ball is black; inside it: white A/F letters + blue arrows |
 | `murpiano-brand-original.png` | **Base template** — same composition with Ω in the tail ball instead of an app symbol |
 | `archive/` | Earlier examples from other apps — for extra context, not canonical |
@@ -27,8 +27,8 @@ For every new app, exactly **two PNG files** at 1024×1024:
 ## `<app>-logo.png` — standalone icon
 
 **Visual spec** (from catFlip-logo.png):
-- Background: white `#FFFFFF`, circular shape (subtle light-gray circular boundary or no border at all)
-- App symbol fills most of the circle, centered
+- Background: white `#FFFFFF`, plain square — no border, no circle outline, no clipping mask
+- App symbol fills most of the canvas, centered
 - May use one accent color (catFlip uses blue `#2196F3` for arrows; letters are light-gray outline)
 - Style: clean, minimal, vector-like. No text labels, no shadows, no gradients.
 - Canvas: 1024×1024 px PNG
@@ -89,8 +89,8 @@ Symbol in white[+ accent color if applicable]. Minimal, clean vector style.
 
 | Property | `<app>-logo.png` | `<app>.png` |
 |----------|-----------------|-------------|
-| Background | White | White |
-| Outer shape | Circle (soft border) | Rounded rectangle, thick black stroke |
+| Background | White, no border or circle | White |
+| Outer shape | None — plain square canvas | Rounded rectangle, thick black stroke |
 | App symbol | Large, centered, full color | Small, inside black tail ball |
 | Symbol colors | White + 1 accent color | White + same accent color |
 | Canvas | 1024×1024 px | 1024×1024 px |
