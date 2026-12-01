@@ -23,11 +23,16 @@ remove the Ω symbol and replace it with the content described above.
 Rules for the tail circle content:
 - It must fit entirely within the black circle's original boundaries —
   the circle's size, position, and shape must not change
-- Keep content simple: **1–2 main elements maximum**, large and clearly readable
-- Use solid filled shapes, not outlines — at small sizes outlines disappear
-- The result must be recognizable when the circle is viewed at 32×32 px
-  (it will be used as a system tray icon)
-- Any colors are allowed; content can be anything that fits the concept
+- **One element only** — a single bold shape that represents the app concept.
+  No sub-elements, no decorative details, no lines inside shapes.
+- Use solid filled shapes only. No outlines, no strokes, no fine lines —
+  they vanish at small sizes.
+- Think of it as a **stamp or stencil**: if you squint at it, the silhouette
+  must be instantly recognizable. If you need to look closely to understand it,
+  simplify further.
+- Mental test: picture the circle shrunk to the size of a fingernail.
+  Is the shape still clear? If not, the design is too complex.
+- Any colors are allowed.
 
 Output: 1024×1024 px PNG.
 
