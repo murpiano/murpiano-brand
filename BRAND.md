@@ -103,9 +103,18 @@ Authored by murpiano [icon]
   that app's settings-screen layout (can be a standalone line at the bottom,
   to the left of the close button, in a corner — anything, as long as the
   element itself stays intact and clickable).
-- Ready-made variants: `logo/signature/murpiano-signature.png` (and `@2x`
-  for retina) — the flattened raster version; `logo/signature/snippet.html`
-  — the HTML/CSS implementation for web apps.
+- Ready-made variants:
+  - `logo/signature/murpiano-signature.png` (and `@2x` for retina) — the
+    flattened raster version for contexts where HTML is unavailable.
+  - `logo/signature/snippet.html` — **dynamic** (default for web). Full
+    interactive experience: on hover the cat wakes, eyes follow the cursor,
+    the paw reaches out and rests on the name, golden glow breathes around
+    the badge. Requires a small inline `<script>` block.
+  - `logo/signature/snippet-static.html` — **static** (CSS only). The badge
+    lifts 2 px on hover; the cat stays in its idle frame. Use when the
+    target environment does not allow inline scripts.
+  - See `logo/signature/README.md` for integration details (vanilla HTML and
+    React with the extracted TypeScript module).
 
 ## 6. Repository structure
 
