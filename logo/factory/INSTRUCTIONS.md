@@ -34,6 +34,16 @@ Draw only the symbol described above — the same one that goes into the tail ci
 Design it as if it needs to fit inside a circle: all elements should sit within
 an imaginary circular boundary, centered, with comfortable padding from the edges.
 
+**This icon will be used in the system tray at 16–32 px.** It must be instantly
+recognizable at that size. Follow these rules:
+- Use **1–2 elements maximum**. If the concept needs more, pick the single most
+  recognizable one and make it large. Never fill the space with many small icons.
+- Use **solid filled shapes**, not outlines. At 16 px, an outline stroke disappears.
+- **High contrast** — the main shape must be clearly visible on both a dark and a
+  light taskbar background.
+- Imagine the result scaled down to 32×32 px. If you can't immediately tell what
+  it is, simplify further.
+
 Place it on a plain white background. No border, no circle outline drawn — just white.
 The white background will be removed later to produce a circular icon.
 
