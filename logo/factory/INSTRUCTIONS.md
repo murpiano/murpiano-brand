@@ -25,8 +25,10 @@ Rules for the tail circle content:
   the circle's size, position, and shape must not change
 - **One element only** — a single bold shape that represents the app concept.
   No sub-elements, no decorative details, no lines inside shapes.
-- Use solid filled shapes only. No outlines, no strokes, no fine lines —
-  they vanish at small sizes.
+- Use solid filled shapes only. **No lines, no strokes, no details inside
+  the white area** — imagine pouring white paint into the shape. If any black
+  line appears inside the white element, it is too detailed and will vanish
+  at small sizes, leaving only a white blob.
 - Think of it as a **stamp or stencil**: if you squint at it, the silhouette
   must be instantly recognizable. If you need to look closely to understand it,
   simplify further.
