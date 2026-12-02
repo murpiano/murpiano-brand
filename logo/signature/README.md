@@ -25,10 +25,11 @@ as a TypeScript module for React projects (see below).
 **`snippet-touch.html`** — scroll- and tap-driven variant for mobile/tablet
 where there is no cursor.
 
-When the badge becomes fully visible in the viewport, the cat wakes on its
-own: eyes open (golden glow breathes on eyes and badge perimeter), the paw
-reaches out and rests on the name, the name tilts. Scrolling the badge out
-and back in replays the full sequence. On tap, the cat swats three times at a
+When the badge becomes fully visible in the viewport, the cat waits one
+second and then wakes on its own: eyes open (golden glow breathes on eyes
+and badge perimeter), the paw reaches out and rests on the name, the name
+tilts. Scrolling the badge out and back in replays the full sequence (with
+the same 1 s delay). On tap, the cat swats three times at a
 fixed point above the end of the name; eyes grow progressively larger and stay
 enlarged with each swat; badge glow jumps to maximum during the swats; then
 the GitHub link opens (~2 s after tap). All motion respects
