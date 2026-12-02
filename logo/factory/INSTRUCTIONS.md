@@ -15,8 +15,6 @@ Create an app icon for: **[DESCRIBE THE APP AND ITS CONCEPT]**
 Requirements:
 - Square canvas, 1024×1024 px, white background
 - Design one bold, recognizable symbol that represents the app
-- The symbol must be composed to fit inside a circle — all elements within
-  an imaginary circular boundary, centered, with padding from the edges
 - Use solid filled shapes only. **No lines, no strokes, no details inside
   the white area** — imagine pouring paint into the shape. If any line
   appears inside the main element, it is too detailed.
