@@ -19,22 +19,25 @@ The symbol (the white part) must work at small size:
 - If the symbol has interior cutouts or holes, make them large enough
   to stay visible at 32×32 px
 
-Output: 1024×1024 px PNG, transparent or white background.
+Output: 1024×1024 px PNG, white background.
 
 ## Шаг 2 — Полный бренд-иконка (`<name>`)
 
 I'm attaching two images:
 1. The original brand logo (cat + piano)
-2. A symbol to place into the cat's tail circle
+2. The app logo (from Step 1)
 
 Reproduce the brand logo **pixel-perfectly**: the cat silhouette, piano keys,
 white background, and thick black rounded-rectangle border must remain absolutely
 identical to the original.
 
-The only change: inside the black circle at the tip of the cat's tail (upper-right area),
-remove the Ω symbol and place the attached symbol image inside it.
-- The black circle's size, position, and shape must not change
-- Scale the symbol to fit within the circle's boundaries
-- Keep the black background of the circle
+The only change: replace the black circle at the tip of the cat's tail (upper-right area)
+with the app logo from image 2. Rules:
+- The circle's size and position must not change
+- The app logo fills the circle exactly — same colors, same symbol, 1:1 match
+- If the logo's background color is not black: blend it into the black tail
+  with a smooth gradient where the circle meets the tail. The transition must
+  look natural, as if the tail itself changes color toward its tip.
+- The white symbol inside the circle stays exactly as in the logo
 
 Output: 1024×1024 px PNG.
