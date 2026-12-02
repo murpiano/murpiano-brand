@@ -2,11 +2,13 @@
      cursor to hover. Same fixed palette/markup as snippet.html, but the
      interaction is driven by scroll position and a tap instead of pointer
      events:
-       - When the badge becomes fully visible in the viewport, the cat wakes
-         on its own: the paw reaches out and rests on the name, the name
-         tilts, the eyes open and then blink periodically for as long as the
-         badge stays fully visible. Scrolling it out and back in replays the
-         whole sequence.
+       - When the badge becomes fully visible in the viewport, the cat waits
+         one second and then wakes on its own: the paw reaches out and rests
+         on the name, the name tilts, the eyes open and then blink
+         periodically for as long as the badge stays fully visible. Scrolling
+         it out and back in replays the whole sequence (with the same 1 s
+         delay). Scrolling away before the delay elapses cancels the pending
+         wake-up.
        - A tap swats three times at a fixed point above the end of the name
          (not the touch point), eyes turn red for the swats, then pulse once
          large, then the link opens. Runs in about a second.
@@ -324,6 +326,7 @@
       let tapping = false;
       let glowActive = false;
       let glowStart = 0;
+      let pendingAppearTimer = 0;
 
       function schedule(fn, ms) { timers.push(window.setTimeout(fn, ms)); }
       function clearTimers() {
@@ -577,8 +580,14 @@
       const observer = new window.IntersectionObserver(function (entries) {
         entries.forEach(function (entry) {
           const fullyVisible = entry.isIntersecting && entry.intersectionRatio >= .98;
-          if (fullyVisible && !visible) { visible = true; appear(); }
-          else if (!fullyVisible && visible) { visible = false; disappear(); }
+          if (fullyVisible && !visible) {
+            visible = true;
+            pendingAppearTimer = window.setTimeout(function () { pendingAppearTimer = 0; appear(); }, 1000);
+          } else if (!fullyVisible && visible) {
+            visible = false;
+            if (pendingAppearTimer) { window.clearTimeout(pendingAppearTimer); pendingAppearTimer = 0; }
+            disappear();
+          }
         });
       }, { threshold: [0, .98, 1] });
       observer.observe(sig);
