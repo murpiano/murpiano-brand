@@ -2,19 +2,24 @@
 
 Create an app icon for: **[DESCRIBE THE APP AND ITS CONCEPT]**
 
-Requirements:
-- Square canvas, 1024×1024 px, white background
-- **One single shape only** — not two, not three, one. If you think you need
-  more shapes, pick the most recognizable one and discard the rest.
-- Flat design. **No gradients, no shadows, no depth, no glow, no 3D effects.**
-  One flat color for the shape, white background, nothing else.
-- **No internal details** — no lines, strokes, or smaller shapes inside the
-  main shape. Imagine filling it with a single color of paint.
-- Think of it as a **road sign or a toilet door pictogram**: instantly
-  understood at a glance, from a distance, at any size.
-- The result must still be readable when shrunk to 32×32 px.
+Design this as a **system tray / app store icon** — the same style as Chrome,
+Figma, Telegram: works perfectly at both 512×512 and 16×16.
 
-Output: 1024×1024 px PNG, white background, no border.
+Structure that always works at tray size:
+- **Colored background**: a circle or rounded square filled with the app's
+  main color — this separates the icon from any taskbar color
+- **White or light symbol on top**: the app concept, centered, simplified
+  to its most recognizable silhouette
+- Maximum 2–3 colors total. No more.
+- Subtle gradients are fine if they add depth to the background,
+  but the symbol itself must stay as a clean flat silhouette
+
+The symbol (the white part) must work at small size:
+- No thin lines or fine details inside the symbol
+- If the symbol has interior cutouts or holes, make them large enough
+  to stay visible at 32×32 px
+
+Output: 1024×1024 px PNG, transparent or white background.
 
 ## Шаг 2 — Полный бренд-иконка (`<name>`)
 
