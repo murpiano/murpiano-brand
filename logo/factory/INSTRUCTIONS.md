@@ -1,37 +1,22 @@
-# Как использовать
-
-Это двухшаговый процесс. Сначала создаётся логотип, потом он вставляется в бренд.
-
----
-
 ## Шаг 1 — Логотип (`<name>-logo`)
-
-Отправь в AI-чат только этот блок. Без оригинала.
-
----
 
 Create an app icon for: **[DESCRIBE THE APP AND ITS CONCEPT]**
 
 Requirements:
 - Square canvas, 1024×1024 px, white background
-- Design one bold, recognizable symbol that represents the app
-- Use solid filled shapes only. **No lines, no strokes, no details inside
-  the white area** — imagine pouring paint into the shape. If any line
-  appears inside the main element, it is too detailed.
-- Must be instantly readable at 16–32 px (system tray size): one main shape,
-  no fine details, high contrast
-- Any colors allowed
+- **One single shape only** — not two, not three, one. If you think you need
+  more shapes, pick the most recognizable one and discard the rest.
+- Flat design. **No gradients, no shadows, no depth, no glow, no 3D effects.**
+  One flat color for the shape, white background, nothing else.
+- **No internal details** — no lines, strokes, or smaller shapes inside the
+  main shape. Imagine filling it with a single color of paint.
+- Think of it as a **road sign or a toilet door pictogram**: instantly
+  understood at a glance, from a distance, at any size.
+- The result must still be readable when shrunk to 32×32 px.
 
 Output: 1024×1024 px PNG, white background, no border.
 
----
-
 ## Шаг 2 — Полный бренд-иконка (`<name>`)
-
-Когда логотип готов — отправь в AI-чат этот блок.
-Прикрепи два файла: `murpiano-brand-original.png` и логотип из шага 1.
-
----
 
 I'm attaching two images:
 1. The original brand logo (cat + piano)
