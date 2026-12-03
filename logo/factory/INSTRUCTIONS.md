@@ -10,6 +10,11 @@ Structure that always works at tray size:
   main color — this separates the icon from any taskbar color
 - **White or light symbol on top**: the app concept, centered, simplified
   to its most recognizable silhouette
+- **Symbol scale: the symbol must occupy ~90% of the icon size.** Its bounding
+  box spans about 90% of the canvas width and height — the colored background
+  is only a thin rim around it, not a wide frame. Scale the symbol up until
+  it nearly touches the background edge; padding above ~5% per side is wrong.
+  A small symbol floating in a large colored field is unreadable in the tray.
 - Maximum 2–3 colors total. No more.
 - Subtle gradients are fine if they add depth to the background,
   but the symbol itself must stay as a clean flat silhouette
