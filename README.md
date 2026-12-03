@@ -40,6 +40,33 @@ lives in [animation/README.md](animation/README.md).
 </tr>
 </table>
 
+## Authorship signature
+
+Three variants of the "Authored by murpiano" badge — pick the one that fits the
+target surface. Integration details: [logo/signature/README.md](logo/signature/README.md).
+
+<table width="100%">
+<tr>
+<th align="center" width="33%">Static<br><sub>CSS only · no JS required</sub></th>
+<th align="center" width="33%">Touch<br><sub>Scroll-triggered · tap to open</sub></th>
+<th align="center" width="33%">Desktop<br><sub>Hover &amp; cursor-tracking</sub></th>
+</tr>
+<tr>
+<td align="center" width="33%">
+<img src="logo/signature/murpiano-signature.png" alt="Static badge" width="260"><br>
+<sub><code>snippet-static.html</code></sub>
+</td>
+<td align="center" width="33%">
+<img src="logo/signature/preview-touch.gif" alt="Touch badge — wakes on scroll, swats on tap" width="260"><br>
+<sub><code>snippet-touch.html</code></sub>
+</td>
+<td align="center" width="33%">
+<img src="logo/signature/preview-desktop.gif" alt="Desktop badge — hover to wake, cursor tracked" width="260"><br>
+<sub><code>snippet.html</code></sub>
+</td>
+</tr>
+</table>
+
 ## Rough edges
 
 - The boot animation storyboard is approved but unbuilt: duration per beat,
@@ -49,4 +76,4 @@ lives in [animation/README.md](animation/README.md).
 
 ---
 
-<a href="https://github.com/murpiano"><img src="logo/signature/murpiano-signature.png" alt="Authored by murpiano" height="75"></a>
+<a href="https://github.com/murpiano"><img src="logo/signature/murpiano-signature.gif" alt="Authored by murpiano" height="75"></a>
