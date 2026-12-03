@@ -76,4 +76,4 @@ target surface. Integration details: [logo/signature/README.md](logo/signature/R
 
 ---
 
-<a href="https://github.com/murpiano"><img src="logo/signature/murpiano-signature.png" alt="Authored by murpiano" height="75"></a>
+<a href="https://github.com/murpiano"><img src="logo/signature/murpiano-signature.gif" alt="Authored by murpiano" height="75"></a>
