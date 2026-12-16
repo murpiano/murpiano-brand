@@ -118,6 +118,10 @@
     width: 17cqw;
     height: 19.3cqw;
   }
+  .mp-signature--loop .mp-cat--idle,
+  .mp-signature--loop .mp-cat--hello {
+    transition-duration: 400ms;
+  }
   .mp-signature--loop .mp-signature__glow {
     border-radius: calc(3.7cqw + 1px);
     box-shadow: inset 0 0 2.8cqw .7cqw rgba(216, 178, 92, .5);
@@ -288,10 +292,19 @@
     // Match the source GIF's 88 frames at 20 fps: one seamless 4.4 s loop.
     const PERIOD = 4400;
     const APPEAR_DELAY = 1000;
+    const EYE_DELAY = 200;
+    const EYE_FADE_MS = 1400;
+    const PAW_SHOW_DELAY = 400;
+    const PAW_RISE_DELAY = 450;
+    const PAW_RISE_MS = 800;
+    const NAME_DELAY = 1200;
+    const NAME_FADE_MS = 400;
+    const ENTRANCE_MS = NAME_DELAY + NAME_FADE_MS;
     const SWAT_PERIOD = 450;
     const HOLD_MS = 650;
     const SWAT_SIZES = [9, 15, 22];
     const SHOULDER = { x: 28, y: 145 };
+    const TUCKED = { x: 28, y: 193 };
     const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
 
     document.querySelectorAll('.mp-signature--loop').forEach(function (sig) {
@@ -319,13 +332,19 @@
       let entrancePending = false;
       let entranceTimers = [];
       let observer = null;
+      let wakeStarted = 0;
 
       function clearEntrance() {
         entranceTimers.forEach(window.clearTimeout);
         entranceTimers = [];
         entrancePending = false;
         if (!entered && !tapping) {
+          if (frameId) cancelAnimationFrame(frameId);
+          frameId = 0;
+          wakeStarted = 0;
           sig.classList.remove('mp-signature--awake', 'mp-signature--eyes-on', 'mp-signature--paw-visible');
+          name.style.transform = '';
+          glowEl.style.opacity = '';
         }
       }
 
@@ -334,6 +353,10 @@
         return { x: mix(a.x, b.x, t), y: mix(a.y, b.y, t) };
       }
       function easeOut(t) { return 1 - Math.pow(1 - t, 3); }
+      function smoothstep(t) { return t * t * (3 - 2 * t); }
+      function progress(elapsed, delay, duration) {
+        return Math.min(1, Math.max(0, (elapsed - delay) / duration));
+      }
       function toSvg(clientX, clientY) {
         const rect = svg.getBoundingClientRect();
         if (!rect.width || !rect.height) return null;
@@ -461,10 +484,13 @@
       function draw(now) {
         frameId = 0;
         if (!sig.isConnected) return;
+        const entering = !entered && !tapping && !reduceMotion.matches;
+        const entranceElapsed = entering ? Math.max(0, now - wakeStarted) : ENTRANCE_MS;
         const phase = tapping ? attackPhase : paused ? pausePhase : ((now - started) % PERIOD) / PERIOD;
         // The GIF peaks near frame 13 and reaches its quiet pose near frame 57.
         const swing = reduceMotion.matches ? 0 : Math.cos(2 * Math.PI * (phase - .15));
-        const wave = reduceMotion.matches ? 0 : (1 + swing) / 2;
+        const eyeFade = progress(entranceElapsed, EYE_DELAY, EYE_FADE_MS);
+        const wave = reduceMotion.matches ? 0 : (1 + swing) / 2 * eyeFade;
         glowEl.style.opacity = wave.toFixed(3);
         eyes.forEach(function (eye) {
           const size = mix(2, 7, wave);
@@ -479,7 +505,7 @@
               'drop-shadow(0 0 ' + (4 * wave).toFixed(2) + 'px rgba(255,183,52,' + wave.toFixed(2) + '))'
             : '';
         });
-        const angle = 3.8 * swing;
+        const angle = 3.8 * swing * smoothstep(progress(entranceElapsed, NAME_DELAY, NAME_FADE_MS));
         name.style.transform = 'rotate(' + angle.toFixed(3) + 'deg)';
         const point = nameContact();
         if (tapping) {
@@ -519,8 +545,21 @@
             eye.el.style.filter = 'drop-shadow(0 0 1.5px #ff4545) drop-shadow(0 0 4px #e92727)';
           });
           glowEl.style.opacity = '1';
-        } else if (point) renderPaw(point.x, point.y, angle);
-        sig.classList.add('mp-signature--awake', 'mp-signature--eyes-on', 'mp-signature--paw-visible');
+        } else if (point) {
+          const lift = smoothstep(progress(entranceElapsed, PAW_RISE_DELAY, PAW_RISE_MS));
+          const paw = mixPoint(TUCKED, point, lift);
+          renderPaw(paw.x, paw.y, angle * lift);
+        }
+        if (entering) {
+          if (entranceElapsed >= EYE_DELAY) sig.classList.add('mp-signature--eyes-on');
+          if (entranceElapsed >= PAW_SHOW_DELAY) sig.classList.add('mp-signature--paw-visible');
+          if (entranceElapsed >= ENTRANCE_MS) {
+            entered = true;
+            entrancePending = false;
+            entranceTimers = [];
+            if (observer) observer.disconnect();
+          }
+        } else sig.classList.add('mp-signature--awake', 'mp-signature--eyes-on', 'mp-signature--paw-visible');
         if (tapping || (!reduceMotion.matches && !paused)) frameId = requestAnimationFrame(draw);
       }
 
@@ -532,24 +571,16 @@
         entrancePending = true;
         entranceTimers.push(window.setTimeout(function () {
           if (!sig.isConnected || tapping) return;
+          wakeStarted = performance.now();
+          // Phase .65 starts the breathing wave at zero when the eyes appear.
+          // The same phase continues after the entrance, without a reset.
+          started = wakeStarted + EYE_DELAY - .65 * PERIOD;
           sig.classList.add('mp-signature--awake');
-          entranceTimers.push(window.setTimeout(function () {
-            sig.classList.add('mp-signature--eyes-on');
-          }, 200));
-          entranceTimers.push(window.setTimeout(function () {
-            const point = nameContact();
-            if (point) renderPaw(point.x, point.y, 0);
-            sig.classList.add('mp-signature--paw-visible');
-          }, 550));
-          entranceTimers.push(window.setTimeout(function () {
-            entranceTimers = [];
-            entrancePending = false;
-            entered = true;
-            started = performance.now() - .4 * PERIOD;
-            if (observer) observer.disconnect();
-            resume();
-          }, 900));
+          resumeEntrance();
         }, APPEAR_DELAY));
+      }
+      function resumeEntrance() {
+        if (!frameId) frameId = requestAnimationFrame(draw);
       }
       function activate() {
         if (tapping) return;
@@ -559,9 +590,10 @@
         }
         const now = performance.now();
         attackPhase = entered ? (paused ? pausePhase : ((now - started) % PERIOD) / PERIOD) : 0;
+        entered = true;
         clearEntrance();
         if (observer) observer.disconnect();
-        entered = true;
+        wakeStarted = 0;
         const point = nameContact();
         attackHit = point ? { x: point.x, y: point.y - 6 } : { x: 58, y: 42 };
         attackStarted = now;
@@ -606,6 +638,7 @@
           clearEntrance();
           if (observer) observer.disconnect();
           entered = true;
+          wakeStarted = 0;
           draw(performance.now());
         } else resume();
       });
