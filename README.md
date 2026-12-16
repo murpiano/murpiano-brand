@@ -58,15 +58,15 @@ target surface. Integration details: [logo/signature/README.md](logo/signature/R
 <sub><a href="logo/signature/snippet-static.html"><code>snippet-static.html</code></a></sub>
 </td>
 <td align="center" width="25%">
-<img src="logo/signature/murpiano-signature.gif" alt="GIF reference for the autonomous HTML snippet" width="190"><br>
+<img src="logo/signature/preview-loop-entrance.gif" alt="Loop badge — pauses, raises its paw smoothly, then animates" width="190"><br>
 <sub><a href="logo/signature/snippet-loop.html"><code>snippet-loop.html</code></a></sub>
 </td>
 <td align="center" width="25%">
-<img src="logo/signature/preview-touch-transparent.gif" alt="Touch badge — wakes on scroll, swats on tap" width="190"><br>
+<img src="logo/signature/preview-touch-smooth.gif" alt="Touch badge — wakes on scroll, raises its paw smoothly, swats on tap" width="190"><br>
 <sub><a href="logo/signature/snippet-touch.html"><code>snippet-touch.html</code></a></sub>
 </td>
 <td align="center" width="25%">
-<img src="logo/signature/preview-desktop-transparent.gif" alt="Desktop badge — hover to wake, cursor tracked" width="190"><br>
+<img src="logo/signature/preview-desktop-smooth.gif" alt="Desktop badge — hover to wake, smooth paw lift, cursor tracked" width="190"><br>
 <sub><a href="logo/signature/snippet.html"><code>snippet.html</code></a></sub>
 </td>
 </tr>
