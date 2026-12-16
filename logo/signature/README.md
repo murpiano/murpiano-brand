@@ -1,7 +1,7 @@
 # Authorship signature variants
 
-Three ready-made implementations of the "Authored by murpiano" badge.
-All share the same HTML structure, palette, and CSS rules.
+Four ready-made implementations of the "Authored by murpiano" badge.
+They share the same content and fixed palette; copy the complete chosen snippet.
 
 ## Variants
 
@@ -12,7 +12,7 @@ All share the same HTML structure, palette, and CSS rules.
 On hover, the cat wakes up: its face turns forward, eyes open and follow the
 cursor, the paw reaches out and rests on the name, and the name tilts slightly
 under the weight. If the cursor moves into the paw's reach zone, the cat swats
-at it twice per second. A soft golden glow breathes around the badge while
+at it twice per second. A soft golden glow breathes inside the badge while
 hovered. All motion respects `prefers-reduced-motion`. Requires a small inline
 `<script>` block (vanilla JS, no dependencies).
 
@@ -48,6 +48,19 @@ silhouette frame. No JS required. Use when:
 - the host page already has strict CSP rules that would block the script, or
 - the project owner explicitly prefers no JS.
 
+### Autonomous loop
+
+**`snippet-loop.html`** — a self-contained HTML/CSS/SVG/JS recreation of the
+animated GIF at the end of the repository README. It loads no GIF or raster
+frames. The cat faces forward with its paw on the name; the name tips while
+the eyes and the plaque's inner edge glow in a seamless 4.4-second loop.
+The plaque is 600 × 125 px at full width and scales down with its container.
+Click or tap triggers three paw swats with progressively larger red eyes,
+then opens the GitHub link after about 2 seconds, as in the Touch variant.
+With keyboard focus, Enter activates the link and Space pauses or resumes
+the loop; `prefers-reduced-motion` shows a still badge and opens the link
+immediately.
+
 ## React integration (dynamic)
 
 Copy the TypeScript behaviour module from `copycat`:
@@ -78,8 +91,9 @@ since the TS module replaces it.
 
 ## Vanilla HTML integration (dynamic)
 
-Paste the full `snippet.html` contents into the page. The script initialises
-all `.mp-signature` elements on the page automatically — no extra call needed.
+Paste one full dynamic snippet (`snippet.html`, `snippet-touch.html`, or
+`snippet-loop.html`) into the page. Its script initialises the badge
+automatically.
 
 ## Palette (fixed, never themed)
 
