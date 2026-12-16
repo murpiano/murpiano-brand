@@ -47,30 +47,26 @@ target surface. Integration details: [logo/signature/README.md](logo/signature/R
 
 <table width="100%">
 <tr>
-<th align="center" width="360">Static<br><sub>CSS only · no JS required</sub></th>
-<th align="center" width="360">Loop<br><sub>Autonomous · matches the GIF</sub></th>
+<th align="center" width="160">Static<br><sub>CSS only · no JS required</sub></th>
+<th align="center" width="160">Loop<br><sub>Autonomous · matches the GIF</sub></th>
+<th align="center" width="160">Touch<br><sub>Scroll-triggered · tap to open</sub></th>
+<th align="center" width="160">Desktop<br><sub>Hover &amp; cursor-tracking</sub></th>
 </tr>
 <tr>
-<td align="center" width="360">
-<img src="logo/signature/preview-static-parity.png" alt="Static badge" width="190"><br>
+<td align="center" width="160">
+<img src="logo/signature/preview-static-parity.png" alt="Static badge" width="150"><br>
 <sub><a href="logo/signature/snippet-static.html"><code>snippet-static.html</code></a></sub>
 </td>
-<td align="center" width="360">
-<img src="logo/signature/preview-loop-entrance.gif" alt="Loop badge — pauses, raises its paw smoothly, then animates" width="190"><br>
+<td align="center" width="160">
+<img src="logo/signature/preview-loop-entrance.gif" alt="Loop badge — pauses, raises its paw smoothly, then animates" width="150"><br>
 <sub><a href="logo/signature/snippet-loop.html"><code>snippet-loop.html</code></a></sub>
 </td>
-</tr>
-<tr>
-<th align="center" width="360">Touch<br><sub>Scroll-triggered · tap to open</sub></th>
-<th align="center" width="360">Desktop<br><sub>Hover &amp; cursor-tracking</sub></th>
-</tr>
-<tr>
-<td align="center" width="360">
-<img src="logo/signature/preview-touch-parity.gif" alt="Touch badge — wakes on scroll, raises its paw smoothly, swats on tap" width="190"><br>
+<td align="center" width="160">
+<img src="logo/signature/preview-touch-parity.gif" alt="Touch badge — wakes on scroll, raises its paw smoothly, swats on tap" width="150"><br>
 <sub><a href="logo/signature/snippet-touch.html"><code>snippet-touch.html</code></a></sub>
 </td>
-<td align="center" width="360">
-<img src="logo/signature/preview-desktop-parity.gif" alt="Desktop badge — hover to wake, smooth paw lift, cursor tracked" width="190"><br>
+<td align="center" width="160">
+<img src="logo/signature/preview-desktop-parity.gif" alt="Desktop badge — hover to wake, smooth paw lift, cursor tracked" width="150"><br>
 <sub><a href="logo/signature/snippet.html"><code>snippet.html</code></a></sub>
 </td>
 </tr>
