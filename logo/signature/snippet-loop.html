@@ -287,6 +287,7 @@
   (function () {
     // Match the source GIF's 88 frames at 20 fps: one seamless 4.4 s loop.
     const PERIOD = 4400;
+    const APPEAR_DELAY = 1000;
     const SWAT_PERIOD = 450;
     const HOLD_MS = 650;
     const SWAT_SIZES = [9, 15, 22];
@@ -314,6 +315,19 @@
       let attackStarted = 0;
       let attackPhase = 0;
       let attackHit = null;
+      let entered = false;
+      let entrancePending = false;
+      let entranceTimers = [];
+      let observer = null;
+
+      function clearEntrance() {
+        entranceTimers.forEach(window.clearTimeout);
+        entranceTimers = [];
+        entrancePending = false;
+        if (!entered && !tapping) {
+          sig.classList.remove('mp-signature--awake', 'mp-signature--eyes-on', 'mp-signature--paw-visible');
+        }
+      }
 
       function mix(a, b, t) { return a + (b - a) * t; }
       function mixPoint(a, b, t) {
@@ -511,7 +525,31 @@
       }
 
       function resume() {
-        if (!frameId && !paused) frameId = requestAnimationFrame(draw);
+        if (entered && !frameId && !paused) frameId = requestAnimationFrame(draw);
+      }
+      function scheduleEntrance() {
+        if (entered || entrancePending || tapping) return;
+        entrancePending = true;
+        entranceTimers.push(window.setTimeout(function () {
+          if (!sig.isConnected || tapping) return;
+          sig.classList.add('mp-signature--awake');
+          entranceTimers.push(window.setTimeout(function () {
+            sig.classList.add('mp-signature--eyes-on');
+          }, 200));
+          entranceTimers.push(window.setTimeout(function () {
+            const point = nameContact();
+            if (point) renderPaw(point.x, point.y, 0);
+            sig.classList.add('mp-signature--paw-visible');
+          }, 550));
+          entranceTimers.push(window.setTimeout(function () {
+            entranceTimers = [];
+            entrancePending = false;
+            entered = true;
+            started = performance.now() - .4 * PERIOD;
+            if (observer) observer.disconnect();
+            resume();
+          }, 900));
+        }, APPEAR_DELAY));
       }
       function activate() {
         if (tapping) return;
@@ -520,7 +558,10 @@
           return;
         }
         const now = performance.now();
-        attackPhase = paused ? pausePhase : ((now - started) % PERIOD) / PERIOD;
+        attackPhase = entered ? (paused ? pausePhase : ((now - started) % PERIOD) / PERIOD) : 0;
+        clearEntrance();
+        if (observer) observer.disconnect();
+        entered = true;
         const point = nameContact();
         attackHit = point ? { x: point.x, y: point.y - 6 } : { x: 58, y: 42 };
         attackStarted = now;
@@ -545,7 +586,7 @@
           activate();
           return;
         }
-        if (event.code !== 'Space' || tapping) return;
+        if (event.code !== 'Space' || tapping || !entered) return;
         event.preventDefault();
         if (!paused) {
           pausePhase = ((performance.now() - started) % PERIOD) / PERIOD;
@@ -560,9 +601,27 @@
       });
       reduceMotion.addEventListener('change', function () {
         if (frameId) cancelAnimationFrame(frameId);
-        frameId = requestAnimationFrame(draw);
+        frameId = 0;
+        if (reduceMotion.matches) {
+          clearEntrance();
+          if (observer) observer.disconnect();
+          entered = true;
+          draw(performance.now());
+        } else resume();
       });
-      draw(started);
+      if (reduceMotion.matches) {
+        entered = true;
+        draw(started);
+      } else if ('IntersectionObserver' in window) {
+        observer = new IntersectionObserver(function (entries) {
+          entries.forEach(function (entry) {
+            const fullyVisible = entry.isIntersecting && entry.intersectionRatio >= .98;
+            if (fullyVisible) scheduleEntrance();
+            else if (!entered) clearEntrance();
+          });
+        }, { threshold: [0, .98, 1] });
+        observer.observe(sig);
+      } else scheduleEntrance();
     });
   })();
 </script>
