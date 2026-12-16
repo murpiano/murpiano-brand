@@ -52,8 +52,10 @@ silhouette frame. No JS required. Use when:
 
 **`snippet-loop.html`** — a self-contained HTML/CSS/SVG/JS recreation of the
 animated GIF at the end of the repository README. It loads no GIF or raster
-frames. The cat faces forward with its paw on the name; the name tips while
-the eyes and the plaque's inner edge glow in a seamless 4.4-second loop.
+frames. Once fully visible, the badge stays static for one second. The cat
+then turns forward, opens its eyes, and places its paw on the name in the
+same entrance sequence as Touch. After that, the name tips while the eyes
+and the plaque's inner edge glow in a seamless 4.4-second loop.
 The plaque is 600 × 125 px at full width and scales down with its container.
 Click or tap triggers three paw swats with progressively larger red eyes,
 then opens the GitHub link after about 2 seconds, as in the Touch variant.
