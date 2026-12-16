@@ -117,12 +117,14 @@ Authored by murpiano [icon]
     `prefers-reduced-motion`.
   - `logo/signature/snippet-touch.html` — **dynamic, touch**. For
     mobile/tablet surfaces with no cursor. The cat wakes when the badge
-    scrolls fully into view; on tap the cat swats three times with
+    scrolls fully into view and raises its paw smoothly onto the name;
+    on tap the cat swats three times with
     progressive eye growth and an inner badge glow, then the link opens
     (~2 s). Requires a small inline `<script>` block.
   - `logo/signature/snippet.html` — **dynamic, pointer** (default for pointer
-    devices). On hover the cat wakes, eyes follow the cursor, the paw reaches
-    out and rests on the name, and the golden glow breathes inside the badge.
+    devices). On hover the cat wakes, eyes follow the cursor, the paw rises
+    smoothly onto the name, then swats at the cursor when it moves within
+    reach. The golden glow breathes inside the badge.
     Requires a small inline `<script>` block.
 - `logo/signature/murpiano-signature.png` (and `@2x` for retina) is a flattened
   raster fallback when HTML is unavailable. The GIF at the end of the README

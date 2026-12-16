@@ -10,9 +10,9 @@ They share the same content and fixed palette; copy the complete chosen snippet.
 **`snippet.html`** — full interactive experience for desktop/pointer devices.
 
 On hover, the cat wakes up: its face turns forward, eyes open and follow the
-cursor, the paw reaches out and rests on the name, and the name tilts slightly
-under the weight. If the cursor moves into the paw's reach zone, the cat swats
-at it twice per second. A soft golden glow breathes inside the badge while
+cursor, the paw rises smoothly onto the name over 800 ms, and the name tilts
+slightly under the weight. If the cursor moves into the paw's reach zone,
+the cat swats at it twice per second. A soft golden glow breathes inside the badge while
 hovered. All motion respects `prefers-reduced-motion`. Requires a small inline
 `<script>` block (vanilla JS, no dependencies).
 
@@ -27,8 +27,8 @@ where there is no cursor.
 
 When the badge becomes fully visible in the viewport, the cat waits one
 second and then wakes on its own: eyes open (golden glow breathes on eyes
-and badge perimeter), the paw reaches out and rests on the name, the name
-tilts. Scrolling the badge out and back in replays the full sequence (with
+and badge perimeter), the paw rises smoothly onto the name over 800 ms, and
+the name tilts. Scrolling the badge out and back in replays the full sequence (with
 the same 1 s delay). On tap, the cat swats three times at a
 fixed point above the end of the name; eyes grow progressively larger and stay
 enlarged with each swat; badge glow jumps to maximum during the swats; then

@@ -3,7 +3,7 @@
      interaction is driven by scroll position and a tap instead of pointer
      events:
        - When the badge becomes fully visible in the viewport, the cat waits
-         one second and then wakes on its own: the paw reaches out and rests
+         one second and then wakes on its own: the paw rises smoothly and rests
          on the name, the name tilts, the eyes open and then blink
          periodically for as long as the badge stays fully visible. Scrolling
          it out and back in replays the whole sequence (with the same 1 s
@@ -278,6 +278,7 @@
     // swats (red eyes), one eye pulse, then opens the link.
     const SHOULDER = { x: 28, y: 145 };
     const TUCKED = { x: 28, y: 193 };
+    const PAW_RISE_MS = 800;
     const SWAT_PERIOD = 450;   // ms per swat, 3 swats total
     const HOLD_MS = 650;       // hold the final, biggest swat size before navigating
     // Golden eye breathing while the paw rests on the name: same wave and
@@ -292,6 +293,7 @@
       return { x: mix(a.x, b.x, t), y: mix(a.y, b.y, t) };
     }
     function easeOut(t) { return 1 - Math.pow(1 - t, 3); }
+    function smoothstep(t) { return t * t * (3 - 2 * t); }
 
     document.querySelectorAll('.mp-signature').forEach(function (sig) {
       const svg = sig.querySelector('.mp-signature__mark');
@@ -321,6 +323,9 @@
       let hunting = false;
       let planted = false;
       let paw = { x: TUCKED.x, y: TUCKED.y };
+      let pawRiseStart = null;
+      let pawRiseFrom = { x: TUCKED.x, y: TUCKED.y };
+      let pawRisen = false;
       let nameAngle = 0;
       let nameVelocity = 0;
       let frameId = 0;
@@ -460,6 +465,7 @@
         let strikeContact = null;
 
         if (hunting) {
+          pawRisen = true;
           const elapsed = time - swatStarted;
           if (elapsed >= 3 * SWAT_PERIOD) {
             // All three swats done; freeze at the hit point (not guard)
@@ -479,16 +485,26 @@
             else { goal = hit; pawRotation = 18; }
           }
           planted = false;
-        } else if (pawVisible && goal) {
+        } else if (pawVisible && goal && pawRisen) {
           const gap = Math.hypot(goal.x - paw.x, goal.y - paw.y);
           if (gap < 2) planted = true;
         } else {
           planted = false;
         }
 
-        const smoothing = Math.min(1, dt / (hunting ? 15 : 65));
-        paw.x += (goal.x - paw.x) * smoothing;
-        paw.y += (goal.y - paw.y) * smoothing;
+        if (pawVisible && !hunting && !pawRisen && !reduceMotion.matches) {
+          if (pawRiseStart === null) {
+            pawRiseStart = time;
+            pawRiseFrom = { x: paw.x, y: paw.y };
+          }
+          const progress = Math.min(1, (time - pawRiseStart) / PAW_RISE_MS);
+          paw = mixPoint(pawRiseFrom, goal, smoothstep(progress));
+          if (progress === 1) { pawRisen = true; planted = true; }
+        } else {
+          const smoothing = reduceMotion.matches ? 1 : Math.min(1, dt / (hunting ? 15 : 65));
+          paw.x += (goal.x - paw.x) * smoothing;
+          paw.y += (goal.y - paw.y) * smoothing;
+        }
         if (strikeContact) { paw.x = strikeContact.x; paw.y = strikeContact.y; }
 
         springName(dt);
@@ -558,6 +574,8 @@
       function appear() {
         if (awake) return;
         awake = true;
+        pawRiseStart = null;
+        pawRisen = reduceMotion.matches;
         clearTimers();
         sig.classList.add('mp-signature--awake');
         ensureLoop();
@@ -573,6 +591,8 @@
       function disappear() {
         if (!awake) return;
         awake = false;
+        pawRiseStart = null;
+        pawRisen = false;
         clearTimers();
         sig.classList.remove('mp-signature--awake', 'mp-signature--eyes-on', 'mp-signature--paw-visible', 'mp-signature--lean');
         glowActive = false;
