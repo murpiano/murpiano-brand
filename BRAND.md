@@ -110,10 +110,11 @@ Authored by murpiano [icon]
   - `logo/signature/snippet-loop.html` — **autonomous GIF-style loop**.
     Self-contained HTML/CSS/SVG/JS; recreates the 4.4-second signature GIF
     without loading a GIF or raster frames. After a one-second static pause
-    on becoming fully visible, the cat wakes and puts its paw on the name;
-    the inner edge, eyes, name, and paw then animate continuously. Click or
-    tap adds three paw swats and three progressive eye enlargements before
-    opening the link. Honors `prefers-reduced-motion`.
+    on becoming fully visible, the cat wakes, raises its paw smoothly onto
+    the name, and gradually lights its eyes. The inner edge, eyes, name, and
+    paw then animate continuously. Click or tap adds three paw swats and
+    three progressive eye enlargements before opening the link. Honors
+    `prefers-reduced-motion`.
   - `logo/signature/snippet-touch.html` — **dynamic, touch**. For
     mobile/tablet surfaces with no cursor. The cat wakes when the badge
     scrolls fully into view; on tap the cat swats three times with
