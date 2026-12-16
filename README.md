@@ -42,9 +42,6 @@ lives in [animation/README.md](animation/README.md).
 
 ## Authorship signature
 
-Four variants of the "Authored by murpiano" badge — pick the one that fits the
-target surface. Integration details: [logo/signature/README.md](logo/signature/README.md).
-
 <table width="100%">
 <tr>
 <td align="center" width="25%">
@@ -65,6 +62,8 @@ target surface. Integration details: [logo/signature/README.md](logo/signature/R
 </td>
 </tr>
 </table>
+
+Integration details: [logo/signature/README.md](logo/signature/README.md).
 
 ## Rough edges
 
