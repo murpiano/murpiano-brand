@@ -103,23 +103,30 @@ Authored by murpiano [icon]
   that app's settings-screen layout (can be a standalone line at the bottom,
   to the left of the close button, in a corner — anything, as long as the
   element itself stays intact and clickable).
-- Ready-made variants:
-  - `logo/signature/murpiano-signature.png` (and `@2x` for retina) — the
-    flattened raster version for contexts where HTML is unavailable.
-  - `logo/signature/snippet.html` — **dynamic, pointer** (default for web).
-    Full interactive experience: on hover the cat wakes, eyes follow the
-    cursor, the paw reaches out and rests on the name, golden glow breathes
-    around the badge. Requires a small inline `<script>` block.
+- Four ready-made HTML variants (choose by surface and motion):
+  - `logo/signature/snippet-static.html` — **static** (CSS only). The badge
+    lifts 2 px on hover; the cat stays in its idle frame. Use when inline
+    scripts are unavailable or the owner prefers no animation.
+  - `logo/signature/snippet-loop.html` — **autonomous GIF-style loop**.
+    Self-contained HTML/CSS/SVG/JS; recreates the 4.4-second signature GIF
+    without loading a GIF or raster frames. The inner edge, eyes, name, and
+    paw animate continuously. Click or tap adds three paw swats and three
+    progressive eye enlargements before opening the link. Honors
+    `prefers-reduced-motion`.
   - `logo/signature/snippet-touch.html` — **dynamic, touch**. For
     mobile/tablet surfaces with no cursor. The cat wakes when the badge
     scrolls fully into view; on tap the cat swats three times with
-    progressive eye growth and a badge glow, then the link opens (~2 s).
+    progressive eye growth and an inner badge glow, then the link opens
+    (~2 s). Requires a small inline `<script>` block.
+  - `logo/signature/snippet.html` — **dynamic, pointer** (default for pointer
+    devices). On hover the cat wakes, eyes follow the cursor, the paw reaches
+    out and rests on the name, and the golden glow breathes inside the badge.
     Requires a small inline `<script>` block.
-  - `logo/signature/snippet-static.html` — **static** (CSS only). The badge
-    lifts 2 px on hover; the cat stays in its idle frame. Use when the
-    target environment does not allow inline scripts.
-  - See `logo/signature/README.md` for integration details (vanilla HTML and
-    React with the extracted TypeScript module).
+- `logo/signature/murpiano-signature.png` (and `@2x` for retina) is a flattened
+  raster fallback when HTML is unavailable. The GIF at the end of the README
+  is an animation reference, not the Loop snippet.
+- See `logo/signature/README.md` for integration details. The extracted React
+  TypeScript module implements the Desktop variant only.
 
 ## 6. Repository structure
 
