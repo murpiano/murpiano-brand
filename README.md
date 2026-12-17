@@ -1,5 +1,5 @@
 <!-- AGENT: if your task is to add murpiano authorship or branding to a
-     project, stop reading this README and read BRAND.md instead — it
+     project, stop reading this README and read BRAND.md instead – it
      specifies which logo variant applies to which case and how the
      integration works. -->
 
@@ -7,12 +7,12 @@
 
 # murpiano brand
 
-The brand identity of murpiano — a personal brand for a developer who also
+The brand identity of murpiano – a personal brand for a developer who also
 plays piano, used across social media and as the author name on shipped apps.
 
 [![License: All rights reserved](https://img.shields.io/badge/license-All%20rights%20reserved-informational)](LICENSE)
 
-[About](#about) · [Rough edges](#rough-edges)
+[About](#about)&emsp;[Rough edges](#rough-edges)
 
 ## About
 
@@ -49,15 +49,15 @@ lives in [animation/README.md](animation/README.md).
 <sub><a href="logo/signature/snippet-static.html"><code>snippet-static.html</code></a></sub>
 </td>
 <td align="center" width="25%">
-<img src="logo/signature/preview-loop-cycle.gif?align=center" alt="Loop badge — pauses, raises its paw smoothly, then animates" width="180"><br>
+<img src="logo/signature/preview-loop-cycle.gif?align=center" alt="Loop badge – pauses, raises its paw smoothly, then animates" width="180"><br>
 <sub><a href="logo/signature/snippet-loop.html"><code>snippet-loop.html</code></a></sub>
 </td>
 <td align="center" width="25%">
-<img src="logo/signature/preview-touch-cycle.gif?align=center" alt="Touch badge — wakes on scroll, raises its paw smoothly, swats on tap" width="180"><br>
+<img src="logo/signature/preview-touch-cycle.gif?align=center" alt="Touch badge – wakes on scroll, raises its paw smoothly, swats on tap" width="180"><br>
 <sub><a href="logo/signature/snippet-touch.html"><code>snippet-touch.html</code></a></sub>
 </td>
 <td align="center" width="25%">
-<img src="logo/signature/preview-desktop-parity.gif?align=center" alt="Desktop badge — hover to wake, smooth paw lift, cursor tracked" width="180"><br>
+<img src="logo/signature/preview-desktop-parity.gif?align=center" alt="Desktop badge – hover to wake, smooth paw lift, cursor tracked" width="180"><br>
 <sub><a href="logo/signature/snippet.html"><code>snippet.html</code></a></sub>
 </td>
 </tr>
