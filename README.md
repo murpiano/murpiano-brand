@@ -45,19 +45,19 @@ lives in [animation/README.md](animation/README.md).
 <table width="100%">
 <tr>
 <td align="center" width="25%">
-<img src="logo/signature/preview-static-parity.png" alt="Static badge" width="280"><br>
+<img src="logo/signature/preview-static-parity.png" alt="Static badge" width="180"><br>
 <sub><a href="logo/signature/snippet-static.html"><code>snippet-static.html</code></a></sub>
 </td>
 <td align="center" width="25%">
-<img src="logo/signature/preview-loop-cycle.gif" alt="Loop badge — pauses, raises its paw smoothly, then animates" width="280"><br>
+<img src="logo/signature/preview-loop-cycle.gif" alt="Loop badge — pauses, raises its paw smoothly, then animates" width="180"><br>
 <sub><a href="logo/signature/snippet-loop.html"><code>snippet-loop.html</code></a></sub>
 </td>
 <td align="center" width="25%">
-<img src="logo/signature/preview-touch-cycle.gif" alt="Touch badge — wakes on scroll, raises its paw smoothly, swats on tap" width="280"><br>
+<img src="logo/signature/preview-touch-cycle.gif" alt="Touch badge — wakes on scroll, raises its paw smoothly, swats on tap" width="180"><br>
 <sub><a href="logo/signature/snippet-touch.html"><code>snippet-touch.html</code></a></sub>
 </td>
 <td align="center" width="25%">
-<img src="logo/signature/preview-desktop-parity.gif" alt="Desktop badge — hover to wake, smooth paw lift, cursor tracked" width="280"><br>
+<img src="logo/signature/preview-desktop-parity.gif" alt="Desktop badge — hover to wake, smooth paw lift, cursor tracked" width="180"><br>
 <sub><a href="logo/signature/snippet.html"><code>snippet.html</code></a></sub>
 </td>
 </tr>
