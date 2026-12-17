@@ -3,16 +3,14 @@
      specifies which logo variant applies to which case and how the
      integration works. -->
 
-![Primary logo](logo/primary/murpiano-logo-primary.png)
-
 # murpiano brand
+
+<p align="center"><img src="logo/primary/murpiano-logo-primary.png" alt="Primary murpiano logo" width="70%"></p>
 
 The brand identity of murpiano – a personal brand for a developer who also
 plays piano, used across social media and as the author name on shipped apps.
 
 [![License: All rights reserved](https://img.shields.io/badge/license-All%20rights%20reserved-informational)](LICENSE)
-
-[About](#about)
 
 ## About
 
