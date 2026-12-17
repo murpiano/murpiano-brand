@@ -12,7 +12,7 @@ plays piano, used across social media and as the author name on shipped apps.
 
 [![License: All rights reserved](https://img.shields.io/badge/license-All%20rights%20reserved-informational)](LICENSE)
 
-[About](#about)&emsp;[Rough edges](#rough-edges)
+[About](#about)
 
 ## About
 
@@ -64,13 +64,6 @@ lives in [animation/README.md](animation/README.md).
 </table>
 
 Integration details: [logo/signature/README.md](logo/signature/README.md).
-
-## Rough edges
-
-- The boot animation storyboard is approved but unbuilt: duration per beat,
-  sound assets, and the funnel-deformation technique are still open.
-- No automated check keeps per-app logo variants (`logo/references/`) in
-  sync with the rules in `BRAND.md`; conformance is manual.
 
 ---
 
