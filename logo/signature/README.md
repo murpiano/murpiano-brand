@@ -5,7 +5,7 @@ They share the same content and fixed palette; copy the complete chosen snippet.
 
 ## Variants
 
-### Dynamic — pointer (default)
+### Dynamic – pointer (default)
 
 **`snippet.html`** — full interactive experience for desktop/pointer devices.
 
@@ -13,8 +13,20 @@ On hover, the cat wakes up: its face turns forward, eyes open and follow the
 cursor, the paw rises smoothly onto the name over 800 ms, and the name tilts
 slightly under the weight. If the cursor moves into the paw's reach zone,
 the cat swats at it twice per second. A soft golden glow breathes inside the badge while
-hovered. All motion respects `prefers-reduced-motion`. Requires a small inline
-`<script>` block (vanilla JS, no dependencies).
+hovered.
+
+On an ordinary click, a white hand cursor marker (20 × 25 CSS px) stays at
+the click point while the real cursor is hidden. The cat releases the name,
+which springs back with a small residual wobble. If the point is within
+reach, the cat strikes it three times; otherwise, its eyes track that point
+without paw strikes. With each beat, the red eyes grow and retain their new
+size. The final pose holds for one second, then the current page navigates
+to the GitHub profile (about 2.3 seconds after the click).
+
+Enter or Space starts the reaction without a cursor marker. Modified clicks
+keep the browser's normal link behavior. With `prefers-reduced-motion`,
+ordinary clicks follow the link immediately without the animation. Requires
+a small inline `<script>` block (vanilla JS, no dependencies).
 
 **This is the default to offer when adding the signature to a project.**
 It has been in production since copycat; the interaction logic is also available
@@ -64,6 +76,11 @@ the loop; `prefers-reduced-motion` shows a still badge and opens the link
 immediately.
 
 ## React integration (dynamic)
+
+Before using this adapter, compare it with the current `snippet.html` script.
+The module is maintained separately; verify that it includes the click marker,
+near/far reactions, progressive eye sizes, and delayed navigation described
+above. Copying an older module does not provide those behaviors automatically.
 
 Copy the TypeScript behaviour module from `copycat`:
 

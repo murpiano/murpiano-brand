@@ -124,7 +124,15 @@ Authored by murpiano [icon]
   - `logo/signature/snippet.html` — **dynamic, pointer** (default for pointer
     devices). On hover the cat wakes, eyes follow the cursor, the paw rises
     smoothly onto the name, then swats at the cursor when it moves within
-    reach. The golden glow breathes inside the badge.
+    reach. The golden glow breathes inside the badge. On an ordinary click,
+    a white hand cursor marker stays at the click point and the name springs
+    back with residual wobble. The cat strikes reachable points three times;
+    for distant points, only its eyes track the point. Red eyes grow with
+    each of the three beats and retain their size. The final pose holds for
+    one second before same-page navigation to the GitHub profile (about
+    2.3 seconds after clicking). Keyboard activation has no cursor marker;
+    modified clicks preserve normal browser behavior. Reduced motion skips
+    the reaction and follows the link immediately.
     Requires a small inline `<script>` block.
 - `logo/signature/murpiano-signature.png` (and `@2x` for retina) is a flattened
   raster fallback when HTML is unavailable. The GIF at the end of the README
