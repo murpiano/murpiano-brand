@@ -1,0 +1,70 @@
+<!-- AGENT: if your task is to add murpiano authorship or branding to a
+     project, stop reading this README and read BRAND.md instead – it
+     specifies which logo variant applies to which case and how the
+     integration works. -->
+
+# murpiano brand
+
+[Русский](README.md)&emsp;English
+
+<p align="center"><img src="logo/primary/murpiano-logo-primary.png" alt="Primary murpiano logo" width="70%"></p>
+
+The brand identity of murpiano – a personal brand for a developer who also
+plays piano, used across social media and as the author name on shipped apps.
+
+[![License: All rights reserved](https://img.shields.io/badge/license-All%20rights%20reserved-informational)](LICENSE)
+
+## About
+
+This repository is the single source of truth for the murpiano identity: the
+logo hierarchy, the rule for deriving a per-app variant (swapping the object
+inside the cat's tail-tip circle) without touching the cat or the piano keys,
+and the "Authored by murpiano" signature used at the bottom of app settings
+screens. Full rules: [BRAND.md](BRAND.md). The animated boot/loader storyboard
+lives in [animation/README.md](animation/README.md).
+
+<table width="100%">
+<tr>
+<td align="center" width="33%">
+<img src="logo/primary/murpiano-logo-primary.png" width="100%" alt="Primary logo"><br>
+<sub>Primary</sub>
+</td>
+<td align="center" width="33%">
+<img src="logo/monochrome/murpiano-logo-monochrome.png" width="100%" alt="Monochrome logo"><br>
+<sub>Monochrome</sub>
+</td>
+<td align="center" width="33%">
+<img src="logo/icon-mark/murpiano-icon-mark.png" width="100%" alt="Icon mark"><br>
+<sub>Icon mark</sub>
+</td>
+</tr>
+</table>
+
+## Authorship signature
+
+<table width="100%">
+<tr>
+<td align="center" width="25%">
+<img src="logo/signature/preview-static-parity.png?align=center" alt="Static badge" width="180"><br>
+<sub><a href="logo/signature/snippet-static.html"><code>snippet-static.html</code></a></sub>
+</td>
+<td align="center" width="25%">
+<img src="logo/signature/preview-loop-cycle.gif?align=center" alt="Loop badge – pauses, raises its paw smoothly, then animates" width="180"><br>
+<sub><a href="logo/signature/snippet-loop.html"><code>snippet-loop.html</code></a></sub>
+</td>
+<td align="center" width="25%">
+<img src="logo/signature/preview-touch-cycle.gif?align=center" alt="Touch badge – wakes on scroll, raises its paw smoothly, swats on tap" width="180"><br>
+<sub><a href="logo/signature/snippet-touch.html"><code>snippet-touch.html</code></a></sub>
+</td>
+<td align="center" width="25%">
+<img src="logo/signature/preview-desktop-parity.gif?align=center" alt="Desktop badge – hover to wake, smooth paw lift, cursor tracked" width="180"><br>
+<sub><a href="logo/signature/snippet.html"><code>snippet.html</code></a></sub>
+</td>
+</tr>
+</table>
+
+Integration details: [logo/signature/README.md](logo/signature/README.md).
+
+---
+
+<a href="https://github.com/murpiano"><img src="logo/signature/murpiano-signature.gif" alt="Authored by murpiano" height="75"></a>
